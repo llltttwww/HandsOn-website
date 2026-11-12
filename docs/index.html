@@ -21,7 +21,7 @@
   <link rel="canonical" href="https://llltttwww.github.io/HandsOn-website/">
   <link rel="icon" href="assets/handson-mark.svg?v=14fa129bd3eb" type="image/svg+xml">
   <link rel="preload" href="assets/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=b4e301f3ed41">
+  <link rel="stylesheet" href="style.css?v=leaderboard-20261112">
   <script src="app.js?v=1df6cc78dec3" defer></script>
 </head>
 <body>
@@ -29,7 +29,7 @@
   <header class="site-header">
     <div class="nav-inner">
       <a href="#top" class="brand" aria-label="HandsOn home"><img src="assets/handson-mark.svg?v=14fa129bd3eb" alt="" width="28" height="28"><span><span class="brand-hands">Hands</span>On</span></a>
-      <nav aria-label="Main navigation"><a href="#overview">Overview</a><a href="#tasks">Tasks</a><a href="#results">Results</a><a href="#resources">Resources</a></nav>
+      <nav aria-label="Main navigation"><a href="#overview">Overview</a><a href="#tasks">Tasks</a><a href="#results">Results</a><a href="leaderboard.html">Leaderboard</a><a href="#resources">Resources</a></nav>
       <a class="nav-code" href="https://github.com/TsinghuaC3I/HandsOn" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
     </div>
   </header>
@@ -112,6 +112,7 @@
         <div class="prompted-transfer"><h3>GPT-6 with <code>move_eef</code></h3><p>Ten trials per task, without HandsOn demonstrations or finetuning. Success rates:</p><div class="table-scroll" tabindex="0" role="region" aria-label="GPT-6 Transfer-16 success"><table><caption class="sr-only">GPT-6 Transfer-16 success rates</caption><thead><tr><th scope="col">Suite / family</th><th scope="col">Successes / trials</th><th scope="col">Success</th></tr></thead><tbody><tr><th scope="row">All Transfer-16</th><td>3 / 160</td><td>1.9%</td></tr><tr><th scope="row">Asset / relation</th><td>3 / 70</td><td>4.3%</td></tr><tr><th scope="row">Composition</th><td>0 / 60</td><td>0.0%</td></tr><tr><th scope="row">Deformable</th><td>0 / 30</td><td>0.0%</td></tr></tbody></table></div></div>
       </div>
       <div class="finding-row"><div><span class="finding-number">29.1<span>%</span></span><h3>Best Core-50 success</h3><p>OpenWAM leads the eight evaluated multi-task checkpoints.</p></div><div><span class="finding-number">35–51<span>%</span></span><h3>Foundational interactions</h3><p>Group-mean success for pushing, articulation, and pick-and-place.</p></div><div><span class="finding-number">2–3<span>%</span></span><h3>Tool use & precision fitting</h3><p>The largest gaps remain in precise, sustained physical interaction.</p></div></div>
+      <p class="figure-caption"><a href="leaderboard.html">View the full Core-50, Transfer-16 and overall leaderboard ↗</a></p>
     </div></section>
 
     <section class="section wrap" id="gpt6"><div class="section-heading"><p class="eyebrow">Prompted VLM controller</p><h2>From task-level plans to dexterous execution</h2><p>GPT-6 with <code>move_eef</code>: 29 successes in 660 trials (4.4%), with ten trials on every task.</p></div><div class="reading gpt6-copy"><p>The model chooses palm poses and individual finger targets from three RGB views, measured robot state, the task instruction, and execution feedback. Ten episodes per task reflect API-cost and wall-clock evaluation-time budgets while covering all 66 tasks.</p><p>Saved action notes suggest task-aware prerequisites and attempts to monitor execution, including checking that a towel follows a test lift before folding. These qualitative observations motivate studying GPT-6 as a high-level planner. The minimal harness also requires it to ground plans in high-dimensional control, without grasp primitives, explicit object-pose estimates, or tactile feedback. Matched evaluations across richer agent harnesses are a future direction.</p></div><figure class="gpt6-figure"><img src="assets/gpt6-results.png" alt="GPT-6 success by task family and trial outcomes: 29 successes, 260 call-budget stops, 150 physical timeouts, and 221 native or rule failures." width="1711" height="697" loading="lazy"><figcaption class="figure-caption">Observed outcomes under the recorded budgets. Completed trials retain their actual settings; this is not a uniform 100-call ablation. Qualitative planning signals do not isolate the harness as the cause of failures.</figcaption></figure><p class="figure-caption"><a href="https://github.com/TsinghuaC3I/HandsOn/blob/main/docs/gpt6-results.md" target="_blank" rel="noopener noreferrer">Protocol and per-task results ↗</a></p></section>

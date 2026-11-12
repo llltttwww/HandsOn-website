@@ -25,6 +25,12 @@ manuscript; DP is reported separately with its comparison caveat. GPT-6
 success is shown with its own sample and interaction budgets. The Transfer-16
 GPT-6 table contains success rates only. The site displays only measured results.
 
+`dist/leaderboard.html` shows a single sortable Core-50, Transfer-16 and overall
+success table. Its source is `dist/assets/leaderboard.json`, generated in the
+benchmark repository from the manuscript scores and the Fable 5.2 post-hoc
+100-response snapshot. Fable's original run allowed 500 calls; the leaderboard
+labels its cutoff and the number of independently audited original trials.
+
 The page follows the conventional structure of research project pages such as
 RoboCasa and Nerfies, without copying their code or media.
 

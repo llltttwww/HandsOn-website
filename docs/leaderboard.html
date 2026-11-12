@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183449">
+  <title>Leaderboard | HandsOn</title>
+  <meta name="description" content="HandsOn leaderboard: Core-50, Transfer-16 and overall task success across the 66-task dexterous manipulation benchmark.">
+  <link rel="canonical" href="https://llltttwww.github.io/HandsOn-website/leaderboard.html">
+  <link rel="icon" href="assets/handson-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="leaderboard.css">
+  <script src="leaderboard.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#leaderboard">Skip to leaderboard</a>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="index.html" class="brand" aria-label="HandsOn home"><img src="assets/handson-mark.svg" alt="" width="28" height="28"><span><span class="brand-hands">Hands</span>On</span></a>
+      <nav aria-label="Main navigation"><a href="index.html#overview">Overview</a><a href="index.html#tasks">Tasks</a><a href="index.html#results">Results</a><a href="leaderboard.html" aria-current="page">Leaderboard</a></nav>
+      <a class="nav-code" href="https://github.com/TsinghuaC3I/HandsOn" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main id="leaderboard" class="leaderboard-page wrap">
+    <div class="leaderboard-heading">
+      <p class="eyebrow">HandsOn benchmark / 66 tasks</p>
+      <h1>Leaderboard</h1>
+      <p>Native task success across Core-50, Transfer-16 and the full benchmark.</p>
+    </div>
+    <div class="leaderboard-meta" aria-label="Benchmark coverage"><span><strong>50</strong> Core tasks</span><span><strong>16</strong> Transfer tasks</span><span><strong>66</strong> Overall tasks</span></div>
+
+    <section class="leaderboard-section" aria-labelledby="ranking-title">
+      <div class="ranking-heading"><div><p class="eyebrow">Results</p><h2 id="ranking-title">Task success</h2></div><p id="snapshot-status" class="snapshot-status" role="status">Loading results…</p></div>
+      <div class="mobile-sort" role="group" aria-label="Sort leaderboard"><span>Sort</span><button type="button" data-sort="overall_percent" aria-pressed="true">Overall <span class="sort-icon" aria-hidden="true">↓</span></button><button type="button" data-sort="core_percent" aria-pressed="false">Core <span class="sort-icon" aria-hidden="true"></span></button><button type="button" data-sort="transfer_percent" aria-pressed="false">Transfer <span class="sort-icon" aria-hidden="true"></span></button></div>
+      <div class="leaderboard-scroll" tabindex="0" role="region" aria-label="Unified leaderboard table">
+        <table class="leaderboard-table">
+          <caption class="sr-only">Unified HandsOn leaderboard, percent native task success. Select a score column to sort.</caption>
+          <thead><tr><th scope="col">Rank</th><th scope="col">Model</th><th scope="col"><button type="button" data-sort="core_percent" aria-label="Sort by Core-50 success">Core-50 <span class="sort-icon" aria-hidden="true"></span></button></th><th scope="col"><button type="button" data-sort="transfer_percent" aria-label="Sort by Transfer-16 success">Transfer-16 <span class="sort-icon" aria-hidden="true"></span></button></th><th scope="col" aria-sort="descending"><button type="button" data-sort="overall_percent" aria-label="Sort by overall success">Overall <span class="sort-icon" aria-hidden="true">↓</span></button></th></tr></thead>
+          <tbody id="leaderboard-rows"><tr><td colspan="5" class="loading-row">Loading results…</td></tr></tbody>
+        </table>
+      </div>
+      <p class="table-note">Overall = (50 × Core-50 + 16 × Transfer-16) / 66. Task-macro success; higher is better. The trained-model overall values are derived from manuscript suite rates rounded to one decimal. DP was not evaluated on Transfer-16 and has no overall rank.</p>
+    </section>
+
+    <section class="leaderboard-detail" aria-labelledby="reading-title">
+      <div><p class="eyebrow">Reading the table</p><h2 id="reading-title">One benchmark, declared protocols</h2></div>
+      <div class="detail-copy">
+        <p>Trained checkpoints use 100 planned Core trials and 50 planned Transfer trials per task. GPT-6 and Fable 5.2 use ten trials per task. Inputs, control and interaction budgets differ, so the ranks summarize outcomes under each model's stated protocol.</p>
+        <p><strong>Fable 5.2:</strong> the displayed score truncates existing trajectories at 100 completed model responses, although the original run allowed up to 500 calls. It is not an independent 100-call evaluation. <span id="fable-audit"></span> GPT-6 also retains mixed historical context and call budgets.</p>
+        <p><a href="https://github.com/TsinghuaC3I/HandsOn/blob/main/docs/leaderboard.md" target="_blank" rel="noopener noreferrer">Protocol and sources ↗</a><span aria-hidden="true"> · </span><a href="https://github.com/TsinghuaC3I/HandsOn/blob/main/docs/results/leaderboard.json" target="_blank" rel="noopener noreferrer">Download leaderboard data ↗</a><span aria-hidden="true"> · </span><a href="https://github.com/TsinghuaC3I/HandsOn/blob/main/docs/results/fable52-call100.json" target="_blank" rel="noopener noreferrer">Fable trial outcomes ↗</a></p>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap footer-inner"><a href="index.html" class="brand"><img src="assets/handson-mark.svg" alt="" width="26" height="26"><span><span class="brand-hands">Hands</span>On</span></a><p>© 2026 The HandsOn Authors</p><a href="https://github.com/TsinghuaC3I/HandsOn/blob/main/NOTICE" target="_blank" rel="noopener noreferrer">Acknowledgements & asset credits ↗</a></div></footer>
+</body>
+</html>
