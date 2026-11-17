@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#183449">
   <title>Leaderboard | HandsOn</title>
-  <meta name="description" content="HandsOn leaderboard: Core-50, Transfer-16 and overall task success across the 66-task dexterous manipulation benchmark.">
+  <meta name="description" content="HandsOn leaderboard: Core-50, Transfer-16 and overall task success across the 66-task dexterous manipulation benchmark, open to community submissions.">
   <link rel="canonical" href="https://llltttwww.github.io/HandsOn-website/leaderboard.html">
   <link rel="icon" href="assets/handson-mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
@@ -40,7 +40,7 @@
           <tbody id="leaderboard-rows"><tr><td colspan="5" class="loading-row">Loading results…</td></tr></tbody>
         </table>
       </div>
-      <p class="table-note">Overall = (50 × Core-50 + 16 × Transfer-16) / 66. Task-macro success; higher is better. The trained-model overall values are derived from manuscript suite rates rounded to one decimal. DP was not evaluated on Transfer-16 and has no overall rank.</p>
+      <p class="table-note">Overall = (50 × Core-50 + 16 × Transfer-16) / 66. Task-macro success; higher is better. The trained-model overall values are derived from manuscript suite rates rounded to one decimal. DP was not evaluated on Transfer-16 and has no overall rank. <strong>HandsOn team</strong> entries were evaluated by the maintainers, <strong>Verified</strong> entries were reproduced on hidden seeds, and <strong>Self-reported</strong> entries are listed without a rank until verified.</p>
     </section>
 
     <section class="leaderboard-detail" aria-labelledby="reading-title">
@@ -49,6 +49,15 @@
         <p>Trained checkpoints use 100 planned Core trials and 50 planned Transfer trials per task. GPT-6 and Fable 5.2 use ten trials per task. Inputs, control and interaction budgets differ, so the ranks summarize outcomes under each model's stated protocol.</p>
         <p><strong>Fable 5.2:</strong> the displayed score truncates existing trajectories at 100 completed model responses, although the original run allowed up to 500 calls. It is not an independent 100-call evaluation. <span id="fable-audit"></span> GPT-6 also retains mixed historical context and call budgets.</p>
         <p><a href="https://github.com/TsinghuaC3I/HandsOn/blob/main/docs/leaderboard.md" target="_blank" rel="noopener noreferrer">Protocol and sources ↗</a><span aria-hidden="true"> · </span><a href="https://github.com/TsinghuaC3I/HandsOn/blob/main/docs/results/leaderboard.json" target="_blank" rel="noopener noreferrer">Download leaderboard data ↗</a><span aria-hidden="true"> · </span><a href="https://github.com/TsinghuaC3I/HandsOn/blob/main/docs/results/fable52-call100.json" target="_blank" rel="noopener noreferrer">Fable trial outcomes ↗</a></p>
+      </div>
+    </section>
+
+    <section class="leaderboard-detail" id="submit" aria-labelledby="submit-title">
+      <div><p class="eyebrow">Submit results</p><h2 id="submit-title">Add your model</h2></div>
+      <div class="detail-copy">
+        <p>Any team can submit. Run the frozen <code>handson-eval-v1</code> protocol with <code>python -m handson.evaluation.suite</code>. It fixes a public seed for every trial, runs each trial in a fresh evaluator, and summarizes the scores. Then open a pull request that adds your results, metadata and a link to the raw episode logs and videos. CI recomputes the scores from every trial.</p>
+        <p>There are three tracks. <strong>Multi-task</strong>: one checkpoint for all 66 tasks, 5,800 trials. <strong>Single-task</strong>: one checkpoint per Core-50 task. <strong>Zero-shot</strong>: no HandsOn training data, 660 trials. Transfer-16 is evaluation-only in every track. When weights or an API are available, the maintainers rerun the system on ten hidden seeds per task and mark the entry Verified when the two results agree.</p>
+        <p><a href="https://github.com/TsinghuaC3I/HandsOn/blob/main/leaderboard/README.md" target="_blank" rel="noopener noreferrer">Submission guide and rules ↗</a><span aria-hidden="true"> · </span><a href="https://github.com/TsinghuaC3I/HandsOn/blob/main/leaderboard/templates/metadata.yaml" target="_blank" rel="noopener noreferrer">Metadata template ↗</a></p>
       </div>
     </section>
   </main>

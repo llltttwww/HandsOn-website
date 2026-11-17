@@ -30,6 +30,12 @@ success table. Its source is `dist/assets/leaderboard.json`, generated in the
 benchmark repository from the manuscript scores and the Fable 5.2 post-hoc
 100-response snapshot. Fable's original run allowed 500 calls; the leaderboard
 labels its cutoff and the number of independently audited original trials.
+Each row carries its evaluation status (HandsOn team, Verified, Self-reported);
+only HandsOn-team and Verified rows are ranked. The page's "Submit results"
+section links the benchmark repository's submission guide
+(`leaderboard/README.md`). After a submission is merged there, copy the
+benchmark's `docs/results/leaderboard.json` into `dist/assets/` and run
+`python3 tools/prepare-pages.py`.
 
 The page follows the conventional structure of research project pages such as
 RoboCasa and Nerfies, without copying their code or media.
