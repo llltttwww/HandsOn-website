@@ -48,6 +48,7 @@ function modelNote(model) {
     return [model.contributor, TRACKS[model.track]].filter(Boolean).join(' · ');
   }
   return model.model.startsWith('Fable') ? 'Post-hoc 100-response cutoff' :
+    model.model.startsWith('GPT-6.2 Astra') ? 'Prompted · 100 calls per trial' :
     model.model.startsWith('GPT') ? 'Prompted · mixed call budgets' :
     model.track === 'single_task' || model.model.startsWith('DP') ? 'Core-only reference' : 'Trained checkpoint';
 }
