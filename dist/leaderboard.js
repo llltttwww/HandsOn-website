@@ -4,8 +4,7 @@ const audit = document.querySelector('#fable-audit');
 const buttons = [...document.querySelectorAll('[data-sort]')];
 const STATUS = {
   handson_team: {label: 'HandsOn team', title: 'Evaluated by the HandsOn maintainers'},
-  verified: {label: 'Verified', title: 'Submitted by its authors and reproduced by the maintainers on hidden seeds'},
-  self_reported: {label: 'Self-reported', title: 'Submitted by its authors and checked by CI; not yet verified, so not ranked'},
+  self_reported: {label: 'Self-reported', title: 'Run by its authors with the released evaluator, checked by CI and reviewed by the maintainers'},
 };
 const TRACKS = {multi_task: 'Multi-task policy', single_task: 'Single-task policies', zero_shot: 'Zero-shot controller'};
 let models = [];
@@ -85,6 +84,13 @@ function render() {
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
     link.textContent = model.model;
+    if (model.annotation) {
+      const star = document.createElement('span');
+      star.className = 'annotation-star';
+      star.textContent = ' *';
+      star.title = model.annotation;
+      link.append(star);
+    }
     const note = document.createElement('span');
     note.className = 'model-note';
     const evaluation = STATUS[model.evaluation] ?? STATUS.handson_team;
@@ -92,7 +98,7 @@ function render() {
     badge.className = `status-badge status-${model.evaluation ?? 'handson_team'}`;
     badge.textContent = evaluation.label;
     badge.title = evaluation.title;
-    note.append(badge, document.createTextNode(modelNote(model)));
+    note.append(badge, document.createTextNode(modelNote(model) + (model.annotation ? ` · * ${model.annotation}` : '')));
     nameCell.append(link, note);
     row.append(rankCell, nameCell,
       makeScore(model.core_percent, 'core'),

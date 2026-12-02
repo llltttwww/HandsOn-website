@@ -40,7 +40,7 @@
           <tbody id="leaderboard-rows"><tr><td colspan="5" class="loading-row">Loading results…</td></tr></tbody>
         </table>
       </div>
-      <p class="table-note">Overall = (50 × Core-50 + 16 × Transfer-16) / 66. Task-macro success; higher is better. The trained-model overall values are derived from manuscript suite rates rounded to one decimal. DP was not evaluated on Transfer-16 and has no overall rank. <strong>HandsOn team</strong> entries were evaluated by the maintainers, <strong>Verified</strong> entries were reproduced on hidden seeds, and <strong>Self-reported</strong> entries are listed without a rank until verified.</p>
+      <p class="table-note">Overall = (50 × Core-50 + 16 × Transfer-16) / 66. Task-macro success; higher is better. The trained-model overall values are derived from manuscript suite rates rounded to one decimal. DP was not evaluated on Transfer-16 and has no overall rank. <strong>HandsOn team</strong> entries were evaluated by the maintainers. <strong>Self-reported</strong> entries were run by their authors with the released evaluator, checked by CI and reviewed by the maintainers, and are ranked alongside them. A starred entry carries a maintainer note.</p>
     </section>
 
     <section class="leaderboard-detail" aria-labelledby="reading-title">
@@ -55,8 +55,8 @@
     <section class="leaderboard-detail" id="submit" aria-labelledby="submit-title">
       <div><p class="eyebrow">Submit results</p><h2 id="submit-title">Add your model</h2></div>
       <div class="detail-copy">
-        <p>Any team can submit. Run the frozen <code>handson-eval-v1</code> protocol with <code>python -m handson.evaluation.suite</code>. It fixes a public seed for every trial, runs each trial in a fresh evaluator, and summarizes the scores. Then open a pull request that adds your results, metadata and a link to the raw episode logs and videos. CI recomputes the scores from every trial.</p>
-        <p>There are three tracks. <strong>Multi-task</strong>: one checkpoint for all 66 tasks, 5,800 trials. <strong>Single-task</strong>: one checkpoint per Core-50 task. <strong>Zero-shot</strong>: no HandsOn training data, 660 trials. Transfer-16 is evaluation-only in every track. When weights or an API are available, the maintainers rerun the system on ten hidden seeds per task and mark the entry Verified when the two results agree.</p>
+        <p>Any team can submit. Run the <code>handson-eval-v1</code> protocol with <code>python -m handson.evaluation.suite</code>. Each task evaluates its public candidate seeds in order and skips a candidate only when the native reset fails before the policy acts; every trial runs in a fresh evaluator. Then open a pull request that adds your results, metadata and a link to the raw episode logs and videos. CI recomputes the scores from every trial.</p>
+        <p>There are three tracks. <strong>Multi-task</strong>: one checkpoint for all 66 tasks, 5,800 trials. <strong>Single-task</strong>: one checkpoint per Core-50 task. <strong>Zero-shot</strong>: no HandsOn training data, 660 trials. Transfer-16 is evaluation-only in every track. Listed systems release a technical report, inference code, the evaluated weights (with the pretrained weights they were finetuned from) and the raw run directories. We aim to review a complete pull request within 2–3 business days after CI passes; merged entries are ranked as Self-reported, and the maintainers may rerun any listed system.</p>
         <p><a href="https://github.com/TsinghuaC3I/HandsOn/blob/main/leaderboard/README.md" target="_blank" rel="noopener noreferrer">Submission guide and rules ↗</a><span aria-hidden="true"> · </span><a href="https://github.com/TsinghuaC3I/HandsOn/blob/main/leaderboard/templates/metadata.yaml" target="_blank" rel="noopener noreferrer">Metadata template ↗</a></p>
       </div>
     </section>
