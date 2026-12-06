@@ -59,7 +59,7 @@
 .control-group button:hover{background:#eef3f6}
 .control-group button[aria-pressed=true]{background:var(--ink);color:#fff}
 .control-group button[aria-pressed=true] .sort-icon{color:#fff}
-.leaderboard-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:7px}
+.leaderboard-scroll{position:relative;overflow-x:auto;border:1px solid var(--line);border-radius:7px}
 .leaderboard-table{width:100%;min-width:880px;table-layout:fixed;border-collapse:collapse;text-align:left;white-space:normal}
 .leaderboard-table .col-rank{width:70px}
 .leaderboard-table .col-track{width:112px}
