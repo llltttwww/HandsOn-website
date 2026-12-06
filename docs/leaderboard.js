@@ -316,7 +316,10 @@ fetch('assets/leaderboard.json')
       const tied = previous && previous.overall_percent.toFixed(1) === model.overall_percent.toFixed(1);
       rank.set(model, tied ? rank.get(previous) : index + 1);
     });
-    const day = new Intl.DateTimeFormat('en', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'}).format(new Date(data.updated_utc));
+    // The board changes when results land or when the dated Updates list records a listing.
+    const noted = [...document.querySelectorAll('.updates-list time[datetime]')].map(time => time.dateTime);
+    const latest = [data.updated_utc.slice(0, 10), ...noted].sort().pop();
+    const day = new Intl.DateTimeFormat('en', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'}).format(new Date(`${latest}T00:00:00Z`));
     const community = models.filter(model => (model.evaluation ?? 'handson_team') !== 'handson_team').length;
     entryCount.textContent = String(models.length);
     status.textContent = `Updated ${day} · ${models.length} entries · ${ranked.length} ranked` +
