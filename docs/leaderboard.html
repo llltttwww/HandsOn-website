@@ -10,11 +10,11 @@
   <link rel="icon" href="assets/handson-mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="leaderboard.css">
-  <script src="leaderboard.js?v=3208217f96ac" defer></script>
+  <link rel="stylesheet" href="leaderboard.css?v=20261206">
+  <script src="leaderboard.js?v=20261206" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#leaderboard">Skip to leaderboard</a>
+  <a class="skip-link" href="#ranking">Skip to leaderboard</a>
   <header class="site-header">
     <div class="nav-inner">
       <a href="index.html" class="brand" aria-label="HandsOn home"><img src="assets/handson-mark.svg" alt="" width="28" height="28"><span><span class="brand-hands">Hands</span>On</span></a>
@@ -23,32 +23,60 @@
     </div>
   </header>
   <main id="leaderboard" class="leaderboard-page wrap">
-    <div class="leaderboard-heading">
-      <p class="eyebrow">HandsOn benchmark / 66 tasks</p>
-      <h1>Leaderboard</h1>
-      <p>Native task success across Core-50, Transfer-16 and the full benchmark.</p>
+    <div class="leaderboard-hero">
+      <div class="leaderboard-heading">
+        <p class="eyebrow">HandsOn benchmark / 66 tasks</p>
+        <h1>Leaderboard</h1>
+        <p>Native task success across Core-50, Transfer-16 and the full benchmark. Open to submissions from any team.</p>
+        <div class="leaderboard-meta" aria-label="Benchmark coverage"><span><strong>50</strong> Core tasks</span><span><strong>16</strong> Transfer tasks</span><span><strong id="entry-count">–</strong> Entries</span></div>
+      </div>
+      <aside class="hero-panel" aria-label="Protocol and updates">
+        <a class="protocol-card" href="https://github.com/TsinghuaC3I/HandsOn/blob/main/leaderboard/README.md" target="_blank" rel="noopener noreferrer">
+          <span class="protocol-label">Protocol</span>
+          <strong>handson-eval-v1</strong>
+          <span class="protocol-copy">How submissions are run, checked by CI and reviewed before they are listed.</span>
+          <span class="protocol-link">Read the submission rules <span aria-hidden="true">→</span></span>
+        </a>
+        <div class="updates">
+          <h2 class="updates-title">Updates</h2>
+          <ol class="updates-list">
+            <li><time datetime="2026-12-06">2026/12/06</time><p>Added <strong>GigaWorld-Policy-0.6</strong> (30.8 / 0.5 / 23.4%), contributed by GigaAI Team, to the multi-task track.</p></li>
+            <li><time datetime="2026-11-28">2026/11/28</time><p>Added <strong>GPT-6.2 Astra</strong> (9.2 / 3.1 / 7.7%), evaluated by the HandsOn team, to the zero-shot track.</p></li>
+            <li><time datetime="2026-11-17">2026/11/17</time><p>Opened community submissions under the frozen <code>handson-eval-v1</code> protocol.</p></li>
+            <li><time datetime="2026-11-12">2026/11/12</time><p>Launched the unified leaderboard with the paper's eight multi-task checkpoints, two prompted controllers and the DP single-task reference.</p></li>
+          </ol>
+          <p class="updates-note">Scores are Core-50 / Transfer-16 / Overall.</p>
+        </div>
+      </aside>
     </div>
-    <div class="leaderboard-meta" aria-label="Benchmark coverage"><span><strong>50</strong> Core tasks</span><span><strong>16</strong> Transfer tasks</span><span><strong>66</strong> Overall tasks</span></div>
 
-    <section class="leaderboard-section" aria-labelledby="ranking-title">
+    <section class="podium-section" aria-labelledby="podium-title">
+      <h2 id="podium-title" class="sr-only">Top three by overall success</h2>
+      <ol id="podium" class="podium"></ol>
+    </section>
+
+    <section id="ranking" class="leaderboard-section" aria-labelledby="ranking-title">
       <div class="ranking-heading"><div><p class="eyebrow">Results</p><h2 id="ranking-title">Task success</h2></div><p id="snapshot-status" class="snapshot-status" role="status">Loading results…</p></div>
-      <div class="mobile-sort" role="group" aria-label="Sort leaderboard"><span>Sort</span><button type="button" data-sort="overall_percent" aria-pressed="true">Overall <span class="sort-icon" aria-hidden="true">↓</span></button><button type="button" data-sort="core_percent" aria-pressed="false">Core <span class="sort-icon" aria-hidden="true"></span></button><button type="button" data-sort="transfer_percent" aria-pressed="false">Transfer <span class="sort-icon" aria-hidden="true"></span></button></div>
+      <div class="table-controls">
+        <div class="control-group" role="group" aria-label="Filter by track"><span class="control-label">Track</span><button type="button" data-track="all" aria-pressed="true">All</button><button type="button" data-track="multi_task" aria-pressed="false">Multi-task</button><button type="button" data-track="zero_shot" aria-pressed="false">Zero-shot</button><button type="button" data-track="single_task" aria-pressed="false">Single-task</button></div>
+        <div class="control-group rank-by" role="group" aria-label="Rank by"><span class="control-label">Rank by</span><button type="button" data-sort="overall_percent" aria-pressed="true">Overall <span class="sort-icon" aria-hidden="true">↓</span></button><button type="button" data-sort="core_percent" aria-pressed="false">Core-50 <span class="sort-icon" aria-hidden="true"></span></button><button type="button" data-sort="transfer_percent" aria-pressed="false">Transfer-16 <span class="sort-icon" aria-hidden="true"></span></button></div>
+      </div>
       <div class="leaderboard-scroll" tabindex="0" role="region" aria-label="Unified leaderboard table">
         <table class="leaderboard-table">
-          <caption class="sr-only">Unified HandsOn leaderboard, percent native task success. Select a score column to sort.</caption>
-          <thead><tr><th scope="col">Rank</th><th scope="col">Model</th><th scope="col"><button type="button" data-sort="core_percent" aria-label="Sort by Core-50 success">Core-50 <span class="sort-icon" aria-hidden="true"></span></button></th><th scope="col"><button type="button" data-sort="transfer_percent" aria-label="Sort by Transfer-16 success">Transfer-16 <span class="sort-icon" aria-hidden="true"></span></button></th><th scope="col" aria-sort="descending"><button type="button" data-sort="overall_percent" aria-label="Sort by overall success">Overall <span class="sort-icon" aria-hidden="true">↓</span></button></th></tr></thead>
-          <tbody id="leaderboard-rows"><tr><td colspan="5" class="loading-row">Loading results…</td></tr></tbody>
+          <caption class="sr-only">Unified HandsOn leaderboard, percent native task success. Select a score column to sort, or a row to show its protocol and links.</caption>
+          <thead><tr><th scope="col" class="col-rank">Rank</th><th scope="col" class="col-model">Model</th><th scope="col" class="col-track">Track</th><th scope="col" class="col-by">Evaluated by</th><th scope="col" class="col-score"><button type="button" data-sort="core_percent" aria-label="Sort by Core-50 success">Core-50 <span class="sort-icon" aria-hidden="true"></span></button></th><th scope="col" class="col-score"><button type="button" data-sort="transfer_percent" aria-label="Sort by Transfer-16 success">Transfer-16 <span class="sort-icon" aria-hidden="true"></span></button></th><th scope="col" class="col-score" aria-sort="descending"><button type="button" data-sort="overall_percent" aria-label="Sort by overall success">Overall <span class="sort-icon" aria-hidden="true">↓</span></button></th><th scope="col" class="col-toggle"><span class="sr-only">Details</span></th></tr></thead>
+          <tbody id="leaderboard-rows"><tr><td colspan="8" class="loading-row">Loading results…</td></tr></tbody>
         </table>
       </div>
-      <p class="table-note">Overall = (50 × Core-50 + 16 × Transfer-16) / 66. Task-macro success; higher is better. The trained-model overall values are derived from manuscript suite rates rounded to one decimal. DP was not evaluated on Transfer-16 and has no overall rank. <strong>HandsOn team</strong> entries were evaluated by the maintainers. <strong>Self-reported</strong> entries were run by their authors with the released evaluator, checked by CI and reviewed by the maintainers, and are ranked alongside them. A starred entry carries a maintainer note.</p>
+      <p class="table-note">Overall = (50 × Core-50 + 16 × Transfer-16) / 66. Task-macro success; higher is better. Select a row for its protocol, trial counts and links.</p>
     </section>
 
     <section class="leaderboard-detail" aria-labelledby="reading-title">
       <div><p class="eyebrow">Reading the table</p><h2 id="reading-title">One benchmark, declared protocols</h2></div>
       <div class="detail-copy">
-        <p>Trained checkpoints use 100 planned Core trials and 50 planned Transfer trials per task. GPT-6 and Fable 5.2 use ten trials per task. Inputs, control and interaction budgets differ, so the ranks summarize outcomes under each model's stated protocol.</p>
-        <p><strong>Fable 5.2:</strong> the displayed score truncates existing trajectories at 100 completed model responses, although the original run allowed up to 500 calls. It is not an independent 100-call evaluation. <span id="fable-audit"></span> GPT-6 also retains mixed historical context and call budgets.</p>
-        <p><a href="https://github.com/TsinghuaC3I/HandsOn/blob/main/docs/leaderboard.md" target="_blank" rel="noopener noreferrer">Protocol and sources ↗</a><span aria-hidden="true"> · </span><a href="https://github.com/TsinghuaC3I/HandsOn/blob/main/docs/results/leaderboard.json" target="_blank" rel="noopener noreferrer">Download leaderboard data ↗</a><span aria-hidden="true"> · </span><a href="https://github.com/TsinghuaC3I/HandsOn/blob/main/docs/results/fable52-call100.json" target="_blank" rel="noopener noreferrer">Fable trial outcomes ↗</a><span aria-hidden="true"> · </span><a href="https://github.com/TsinghuaC3I/HandsOn/blob/main/docs/results/gpt62-astra-call100.json" target="_blank" rel="noopener noreferrer">GPT-6.2 Astra trial outcomes ↗</a></p>
+        <p>Multi-task checkpoints use 100 planned Core trials and 50 planned Transfer trials per task; zero-shot controllers use ten trials per task. Inputs, control and interaction budgets differ, so the ranks summarize outcomes under each entry's stated protocol. The overall values of the paper's trained checkpoints are derived from manuscript suite rates rounded to one decimal. DP was not evaluated on Transfer-16 and has no overall rank.</p>
+        <p><strong>Evaluated by</strong> names who produced each score: the HandsOn team, or the submitting team, whose run used the released evaluator and was checked by CI and reviewed by the maintainers. All entries are ranked together. A starred entry carries a maintainer note.</p>
+        <p><a href="https://github.com/TsinghuaC3I/HandsOn/blob/main/docs/leaderboard.md" target="_blank" rel="noopener noreferrer">Protocol and sources ↗</a><span aria-hidden="true"> · </span><a href="https://github.com/TsinghuaC3I/HandsOn/blob/main/docs/results/leaderboard.json" target="_blank" rel="noopener noreferrer">Download leaderboard data ↗</a></p>
       </div>
     </section>
 
@@ -56,7 +84,7 @@
       <div><p class="eyebrow">Submit results</p><h2 id="submit-title">Add your model</h2></div>
       <div class="detail-copy">
         <p>Any team can submit. Run the <code>handson-eval-v1</code> protocol with <code>python -m handson.evaluation.suite</code>. Each task evaluates its public candidate seeds in order and skips a candidate only when the native reset fails before the policy acts; every trial runs in a fresh evaluator. Then open a pull request that adds your results, metadata and a link to the raw episode logs and videos. CI recomputes the scores from every trial.</p>
-        <p>There are three tracks. <strong>Multi-task</strong>: one checkpoint for all 66 tasks, 5,800 trials. <strong>Single-task</strong>: one checkpoint per Core-50 task. <strong>Zero-shot</strong>: no HandsOn training data, 660 trials. Transfer-16 is evaluation-only in every track. Listed systems release a technical report, inference code, the evaluated weights (with the pretrained weights they were finetuned from) and the raw run directories. We aim to review a complete pull request within 2–3 business days after CI passes; merged entries are ranked as Self-reported, and the maintainers may rerun any listed system.</p>
+        <p>There are three tracks. <strong>Multi-task</strong>: one checkpoint for all 66 tasks, 5,800 trials. <strong>Single-task</strong>: one checkpoint per Core-50 task. <strong>Zero-shot</strong>: no HandsOn training data, 660 trials. Transfer-16 is evaluation-only in every track. Listed systems release a technical report, inference code, the evaluated weights (with the pretrained weights they were finetuned from) and the raw run directories. We aim to review a complete pull request within 2–3 business days after CI passes; merged entries are ranked under the submitting team's name, and the maintainers may rerun any listed system.</p>
         <p><a href="https://github.com/TsinghuaC3I/HandsOn/blob/main/leaderboard/README.md" target="_blank" rel="noopener noreferrer">Submission guide and rules ↗</a><span aria-hidden="true"> · </span><a href="https://github.com/TsinghuaC3I/HandsOn/blob/main/leaderboard/templates/metadata.yaml" target="_blank" rel="noopener noreferrer">Metadata template ↗</a></p>
       </div>
     </section>

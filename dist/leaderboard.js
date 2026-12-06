@@ -1,68 +1,152 @@
 const body = document.querySelector('#leaderboard-rows');
 const status = document.querySelector('#snapshot-status');
-const audit = document.querySelector('#fable-audit');
-const buttons = [...document.querySelectorAll('[data-sort]')];
-const STATUS = {
-  handson_team: {label: 'HandsOn team', title: 'Evaluated by the HandsOn maintainers'},
-  self_reported: {label: 'Self-reported', title: 'Run by its authors with the released evaluator, checked by CI and reviewed by the maintainers'},
-};
-const TRACKS = {multi_task: 'Multi-task policy', single_task: 'Single-task policies', zero_shot: 'Zero-shot controller'};
+const podium = document.querySelector('#podium');
+const entryCount = document.querySelector('#entry-count');
+const sortButtons = [...document.querySelectorAll('[data-sort]')];
+const trackButtons = [...document.querySelectorAll('[data-track]')];
+const TRACKS = {multi_task: 'Multi-task', single_task: 'Single-task', zero_shot: 'Zero-shot'};
+const PLACES = ['1st', '2nd', '3rd'];
+const LINKS = [['report', 'Report'], ['code', 'Code'], ['checkpoint', 'Weights'], ['artifacts', 'Raw runs']];
 let models = [];
 let scale = {};
+let rank = new Map();
 let sortKey = 'overall_percent';
 let descending = true;
+let track = 'all';
+const open = new Set();
+
+function element(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
 
 function sourceUrl(source) {
   return source.startsWith('https://') ? source : `https://github.com/TsinghuaC3I/HandsOn/blob/main/${source}`;
+}
+
+function externalLink(href, text, className) {
+  const link = element('a', className, text);
+  link.href = href;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  return link;
 }
 
 function isRanked(model) {
   return model.ranked ?? model.overall_percent !== null;
 }
 
+function percent(value) {
+  return value === null || value === undefined ? '—' : `${value.toFixed(1)}%`;
+}
+
+function contributor(model) {
+  return model.contributor || 'HandsOn team';
+}
+
+function trackTag(model) {
+  return element('span', `track-tag track-${model.track}`, TRACKS[model.track] ?? model.track);
+}
+
+function rankBadge(model) {
+  const place = rank.get(model);
+  if (place === undefined) return element('span', 'rank-badge rank-none', '—');
+  const badge = element('span', `rank-badge${place <= 3 ? ` rank-${place}` : ''}`, String(place).padStart(2, '0'));
+  badge.setAttribute('aria-label', `Rank ${place}`);
+  return badge;
+}
+
+function modelName(model) {
+  const link = externalLink(sourceUrl(model.source), model.model, 'model-link');
+  if (model.annotation) {
+    const star = element('span', 'annotation-star', ' *');
+    star.title = model.annotation;
+    link.append(star);
+  }
+  return link;
+}
+
 function makeScore(value, column) {
-  const cell = document.createElement('td');
-  cell.className = `score-${column}`;
+  const cell = element('td', `score-col score-${column}`);
   if (value === null || value === undefined) {
-    cell.textContent = '—';
+    cell.append(element('span', 'score-empty', '—'));
     return cell;
   }
-  const number = document.createElement('span');
-  number.className = 'score-value';
-  number.textContent = `${value.toFixed(1)}%`;
-  cell.append(number);
-  const track = document.createElement('span');
-  track.className = 'score-track';
-  track.setAttribute('aria-hidden', 'true');
-  const fill = document.createElement('span');
-  fill.className = 'score-fill';
+  cell.append(element('span', 'score-value', percent(value)));
+  const trackBar = element('span', 'score-track');
+  trackBar.setAttribute('aria-hidden', 'true');
+  const fill = element('span', 'score-fill');
   fill.style.width = `${Math.min(100, (value / scale[column]) * 100)}%`;
-  track.append(fill);
-  cell.append(track);
+  trackBar.append(fill);
+  cell.append(trackBar);
   return cell;
 }
 
-function modelNote(model) {
-  if ((model.evaluation ?? 'handson_team') !== 'handson_team') {
-    return [model.contributor, TRACKS[model.track]].filter(Boolean).join(' · ');
+function detailItem(label, value) {
+  const item = element('div', 'detail-item');
+  item.append(element('dt', '', label));
+  const description = element('dd');
+  if (value instanceof Node) description.append(value); else description.textContent = value;
+  item.append(description);
+  return item;
+}
+
+function details(model) {
+  const list = element('dl', 'row-details');
+  if (model.protocol) list.append(detailItem('Protocol', model.protocol));
+  if (typeof model.core_trials === 'number') {
+    const trials = [`Core-50 ${model.core_successes.toLocaleString('en')} / ${model.core_trials.toLocaleString('en')}`];
+    if (typeof model.transfer_trials === 'number') {
+      trials.push(`Transfer-16 ${model.transfer_successes.toLocaleString('en')} / ${model.transfer_trials.toLocaleString('en')}`);
+    }
+    list.append(detailItem('Successes / trials', trials.join(' · ')));
   }
-  return model.model.startsWith('Fable') ? 'Post-hoc 100-response cutoff' :
-    model.model.startsWith('GPT-6.2 Astra') ? 'Prompted · 100 calls per trial' :
-    model.model.startsWith('GPT') ? 'Prompted · mixed call budgets' :
-    model.track === 'single_task' || model.model.startsWith('DP') ? 'Core-only reference' : 'Trained checkpoint';
+  if (Array.isArray(model.ci95_percent)) {
+    list.append(detailItem('Overall 95% interval', `${model.ci95_percent[0].toFixed(1)}–${model.ci95_percent[1].toFixed(1)}%`));
+  }
+  if (model.listed_at) list.append(detailItem('Submitted', model.listed_at));
+  if (model.annotation) list.append(detailItem('Maintainer note', model.annotation));
+  const links = element('span', 'detail-links');
+  const available = LINKS.filter(([key]) => model.links?.[key]);
+  if (available.length) {
+    available.forEach(([key, label]) => links.append(externalLink(model.links[key], `${label} ↗`)));
+    links.append(externalLink(sourceUrl(model.source), 'Submission ↗'));
+  } else {
+    links.append(externalLink(sourceUrl(model.source), 'Source ↗'));
+  }
+  list.append(detailItem('Links', links));
+  return list;
+}
+
+function renderPodium() {
+  podium.replaceChildren();
+  const top = models.filter(isRanked).sort((a, b) => rank.get(a) - rank.get(b)).slice(0, 3);
+  top.forEach(model => {
+    const place = rank.get(model);
+    const card = element('li', `podium-card podium-${place}`);
+    const head = element('div', 'podium-head');
+    head.append(rankBadge(model), element('span', 'podium-place', PLACES[place - 1] ?? `${place}th`));
+    const name = element('h3', 'podium-model');
+    name.append(modelName(model));
+    const meta = element('p', 'podium-meta', `${contributor(model)} · ${TRACKS[model.track] ?? model.track}`);
+    const score = element('p', 'podium-score');
+    score.append(element('span', 'podium-value', percent(model.overall_percent)), element('span', 'podium-label', 'Overall'));
+    const split = element('p', 'podium-split', `Core-50 ${percent(model.core_percent)} · Transfer-16 ${percent(model.transfer_percent)}`);
+    card.append(head, name, meta, score, split);
+    podium.append(card);
+  });
+}
+
+function toggle(model, button) {
+  if (open.has(model)) open.delete(model); else open.add(model);
+  render();
+  document.querySelector(`[data-toggle="${models.indexOf(model)}"]`)?.focus();
 }
 
 function render() {
-  // Ties share a rank when their displayed overall values are equal.
-  const ranked = models.filter(isRanked)
-    .sort((a, b) => b.overall_percent - a.overall_percent || a.model.localeCompare(b.model));
-  const rank = new Map();
-  ranked.forEach((model, index) => {
-    const previous = ranked[index - 1];
-    const tied = previous && previous.overall_percent.toFixed(1) === model.overall_percent.toFixed(1);
-    rank.set(model, tied ? rank.get(previous) : index + 1);
-  });
-  const rows = [...models].sort((a, b) => {
+  const rows = models.filter(model => track === 'all' || model.track === track).sort((a, b) => {
     const left = a[sortKey] ?? null;
     const right = b[sortKey] ?? null;
     if (left === null && right === null) return a.model.localeCompare(b.model);
@@ -71,47 +155,63 @@ function render() {
     return (descending ? right - left : left - right) || a.model.localeCompare(b.model);
   });
   body.replaceChildren();
+  if (!rows.length) {
+    const row = element('tr');
+    const cell = element('td', 'loading-row', 'No entries in this track yet.');
+    cell.colSpan = 8;
+    row.append(cell);
+    body.append(row);
+  }
   rows.forEach(model => {
-    const row = document.createElement('tr');
-    if (!rank.has(model)) row.className = 'unranked-row';
-    const rankCell = document.createElement('td');
-    rankCell.className = 'rank-cell';
-    rankCell.textContent = rank.has(model) ? String(rank.get(model)).padStart(2, '0') : '—';
-    const nameCell = document.createElement('th');
+    const index = models.indexOf(model);
+    const expanded = open.has(model);
+    const row = element('tr', `model-row${rank.has(model) ? '' : ' unranked-row'}${expanded ? ' is-open' : ''}`);
+    const rankCell = element('td', 'rank-cell');
+    rankCell.append(rankBadge(model));
+    const nameCell = element('th', 'model-cell');
     nameCell.scope = 'row';
-    const link = document.createElement('a');
-    link.href = sourceUrl(model.source);
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.textContent = model.model;
-    if (model.annotation) {
-      const star = document.createElement('span');
-      star.className = 'annotation-star';
-      star.textContent = ' *';
-      star.title = model.annotation;
-      link.append(star);
-    }
-    const note = document.createElement('span');
-    note.className = 'model-note';
-    const evaluation = STATUS[model.evaluation] ?? STATUS.handson_team;
-    const badge = document.createElement('span');
-    badge.className = `status-badge status-${model.evaluation ?? 'handson_team'}`;
-    badge.textContent = evaluation.label;
-    badge.title = evaluation.title;
-    note.append(badge, document.createTextNode(modelNote(model) + (model.annotation ? ` · * ${model.annotation}` : '')));
-    nameCell.append(link, note);
-    row.append(rankCell, nameCell,
+    const mobileNote = element('span', 'model-note', `${contributor(model)} · ${TRACKS[model.track] ?? model.track}`);
+    nameCell.append(modelName(model), mobileNote);
+    const trackCell = element('td', 'track-cell');
+    trackCell.append(trackTag(model));
+    const byCell = element('td', `by-cell${(model.evaluation ?? 'handson_team') === 'handson_team' ? '' : ' by-community'}`, contributor(model));
+    const toggleCell = element('td', 'toggle-cell');
+    const button = element('button', 'row-toggle');
+    button.type = 'button';
+    button.dataset.toggle = String(index);
+    button.setAttribute('aria-expanded', String(expanded));
+    button.setAttribute('aria-controls', `details-${index}`);
+    button.setAttribute('aria-label', `${expanded ? 'Hide' : 'Show'} details for ${model.model}`);
+    button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+    button.addEventListener('click', event => { event.stopPropagation(); toggle(model, button); });
+    toggleCell.append(button);
+    row.append(rankCell, nameCell, trackCell, byCell,
       makeScore(model.core_percent, 'core'),
       makeScore(model.transfer_percent, 'transfer'),
-      makeScore(model.overall_percent, 'overall'));
+      makeScore(model.overall_percent, 'overall'),
+      toggleCell);
+    row.addEventListener('click', event => {
+      if (event.target.closest('a, button')) return;
+      toggle(model, button);
+    });
     body.append(row);
+    if (expanded) {
+      const detailRow = element('tr', 'detail-row');
+      detailRow.id = `details-${index}`;
+      const cell = element('td');
+      cell.colSpan = 8;
+      cell.append(details(model));
+      detailRow.append(cell);
+      body.append(detailRow);
+    }
   });
-  buttons.forEach(button => {
+  sortButtons.forEach(button => {
     const active = button.dataset.sort === sortKey;
     if (button.parentElement.tagName === 'TH') button.parentElement.setAttribute('aria-sort', active ? (descending ? 'descending' : 'ascending') : 'none');
     else button.setAttribute('aria-pressed', String(active));
     button.querySelector('.sort-icon').textContent = active ? (descending ? '↓' : '↑') : '';
   });
+  trackButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.track === track)));
 }
 
 function validRow(model) {
@@ -120,10 +220,15 @@ function validRow(model) {
     ['transfer_percent', 'overall_percent'].every(key => model[key] === null || typeof model[key] === 'number');
 }
 
-buttons.forEach(button => button.addEventListener('click', () => {
+sortButtons.forEach(button => button.addEventListener('click', () => {
   const key = button.dataset.sort;
   descending = key === sortKey ? !descending : true;
   sortKey = key;
+  render();
+}));
+
+trackButtons.forEach(button => button.addEventListener('click', () => {
+  track = button.dataset.track;
   render();
 }));
 
@@ -141,11 +246,20 @@ fetch('assets/leaderboard.json')
       const best = Math.max(...models.map(model => model[key] ?? 0));
       scale[column] = Math.max(1, Math.ceil(best * 1.03));
     }
+    // Ranks follow overall success; ties share a rank when their displayed values are equal.
+    const ranked = models.filter(isRanked)
+      .sort((a, b) => b.overall_percent - a.overall_percent || a.model.localeCompare(b.model));
+    ranked.forEach((model, index) => {
+      const previous = ranked[index - 1];
+      const tied = previous && previous.overall_percent.toFixed(1) === model.overall_percent.toFixed(1);
+      rank.set(model, tied ? rank.get(previous) : index + 1);
+    });
     const day = new Intl.DateTimeFormat('en', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'}).format(new Date(data.updated_utc));
-    const submitted = models.filter(model => (model.evaluation ?? 'handson_team') !== 'handson_team').length;
-    status.textContent = `Updated ${day} · Fable original audit ${data.fable_audited_original_trials}/660` +
-      (submitted ? ` · ${submitted} community ${submitted === 1 ? 'entry' : 'entries'}` : '');
-    audit.textContent = `${data.fable_audited_original_trials}/660 original trials passed native audit at this snapshot.`;
+    const community = models.filter(model => (model.evaluation ?? 'handson_team') !== 'handson_team').length;
+    entryCount.textContent = String(models.length);
+    status.textContent = `Updated ${day} · ${models.length} entries · ${ranked.length} ranked` +
+      (community ? ` · ${community} community ${community === 1 ? 'entry' : 'entries'}` : '');
+    renderPodium();
     render();
   })
   .catch(() => {
