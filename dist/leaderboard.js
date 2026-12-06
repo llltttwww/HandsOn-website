@@ -7,6 +7,16 @@ const trackButtons = [...document.querySelectorAll('[data-track]')];
 const TRACKS = {multi_task: 'Multi-task', single_task: 'Single-task', zero_shot: 'Zero-shot'};
 const PLACES = ['1st', '2nd', '3rd'];
 const LINKS = [['report', 'Report'], ['code', 'Code'], ['checkpoint', 'Weights'], ['artifacts', 'Raw runs']];
+// Logos in assets/orgs/: a model family's own mark when it has one, otherwise its organization's.
+const MODEL_LOGOS = [[/^OpenWAM\b/i, 'openwam'], [/^HY-Embodied\b/i, 'hunyuan']];
+const ORG_LOGOS = {
+  'Anthropic': 'claude', 'Columbia University': 'columbia', 'Dexmal': 'dexmal', 'GigaAI': 'gigaai',
+  'HKUST (Guangzhou)': 'hkust-gz', 'National University of Singapore': 'nus', 'OpenAI': 'openai',
+  'Physical Intelligence': 'physical-intelligence', 'Robbyant': 'robbyant', 'Tencent': 'tencent',
+  'Tsinghua University': 'tsinghua',
+};
+const TYPE_LABELS = {VLA: 'VLA', WAM: 'WAM', DP: 'Diffusion policy', IL: 'Imitation', VLM: 'VLM', LLM: 'LLM', Agent: 'Agent', RL: 'RL', Other: 'Other'};
+const TYPE_KINDS = {VLA: 'vla', WAM: 'wam', VLM: 'agent', LLM: 'agent', Agent: 'agent'};
 let models = [];
 let scale = {};
 let rank = new Map();
@@ -46,8 +56,51 @@ function contributor(model) {
   return model.contributor || 'HandsOn team';
 }
 
-function trackTag(model) {
-  return element('span', `track-tag track-${model.track}`, TRACKS[model.track] ?? model.track);
+function trackName(model) {
+  return TRACKS[model.track] ?? model.track;
+}
+
+// A VLM that acts through a controller is one "VLM agent" tag; other types map one to one.
+function modelTypes(model) {
+  const types = Array.isArray(model.model_type) ? model.model_type : [];
+  const agent = types.includes('VLM') && types.includes('Agent');
+  const tags = agent ? [['VLM agent', 'agent']] : [];
+  types.filter(type => !(agent && (type === 'VLM' || type === 'Agent')))
+    .forEach(type => tags.push([TYPE_LABELS[type] ?? type, TYPE_KINDS[type] ?? 'other']));
+  return tags;
+}
+
+function typeTags(model) {
+  const wrap = element('span', 'type-tags');
+  modelTypes(model).forEach(([label, kind]) => wrap.append(element('span', `type-tag type-${kind}`, label)));
+  return wrap;
+}
+
+function logoFile(model) {
+  return MODEL_LOGOS.find(([pattern]) => pattern.test(model.model))?.[1] ?? ORG_LOGOS[model.organization];
+}
+
+function orgLogo(model) {
+  const org = model.organization;
+  const file = logoFile(model);
+  const logo = element('span', 'org-logo');
+  if (!org && !file) {
+    logo.classList.add('org-empty');
+  } else if (file) {
+    const image = element('img');
+    image.src = `assets/orgs/${file}.png`;
+    image.alt = '';
+    image.width = 30;
+    image.height = 30;
+    logo.append(image);
+  } else {
+    const initials = org.split(/[\s()]+/).filter(word => /^[A-Z0-9]/.test(word)).map(word => word[0]).join('').slice(0, 2);
+    logo.classList.add('org-initials');
+    logo.textContent = initials || org[0];
+  }
+  logo.title = org ?? '';
+  logo.setAttribute('aria-hidden', 'true');
+  return logo;
 }
 
 function rankBadge(model) {
@@ -129,8 +182,9 @@ function renderPodium() {
     const head = element('div', 'podium-head');
     head.append(rankBadge(model), element('span', 'podium-place', PLACES[place - 1] ?? `${place}th`));
     const name = element('h3', 'podium-model');
-    name.append(modelName(model));
-    const meta = element('p', 'podium-meta', `${contributor(model)} · ${TRACKS[model.track] ?? model.track}`);
+    name.append(orgLogo(model), modelName(model));
+    const kind = modelTypes(model).map(([label]) => label).join(' + ');
+    const meta = element('p', 'podium-meta', [model.organization ?? contributor(model), kind, trackName(model)].filter(Boolean).join(' · '));
     const score = element('p', 'podium-score');
     score.append(element('span', 'podium-value', percent(model.overall_percent)), element('span', 'podium-label', 'Overall'));
     const split = element('p', 'podium-split', `Core-50 ${percent(model.core_percent)} · Transfer-16 ${percent(model.transfer_percent)}`);
@@ -158,7 +212,7 @@ function render() {
   if (!rows.length) {
     const row = element('tr');
     const cell = element('td', 'loading-row', 'No entries in this track yet.');
-    cell.colSpan = 8;
+    cell.colSpan = 9;
     row.append(cell);
     body.append(row);
   }
@@ -170,10 +224,18 @@ function render() {
     rankCell.append(rankBadge(model));
     const nameCell = element('th', 'model-cell');
     nameCell.scope = 'row';
-    const mobileNote = element('span', 'model-note', `${contributor(model)} · ${TRACKS[model.track] ?? model.track}`);
-    nameCell.append(modelName(model), mobileNote);
-    const trackCell = element('td', 'track-cell');
-    trackCell.append(trackTag(model));
+    const identity = element('div', 'model-id');
+    const text = element('div', 'model-text');
+    text.append(modelName(model));
+    if (model.organization) text.append(element('span', 'model-org', model.organization));
+    const mobileNote = element('span', 'model-note');
+    mobileNote.append(typeTags(model), element('span', '', `${trackName(model)} · by ${contributor(model)}`));
+    text.append(mobileNote);
+    identity.append(orgLogo(model), text);
+    nameCell.append(identity);
+    const typeCell = element('td', 'type-cell');
+    typeCell.append(typeTags(model));
+    const trackCell = element('td', 'track-cell', trackName(model));
     const byCell = element('td', `by-cell${(model.evaluation ?? 'handson_team') === 'handson_team' ? '' : ' by-community'}`, contributor(model));
     const toggleCell = element('td', 'toggle-cell');
     const button = element('button', 'row-toggle');
@@ -185,7 +247,7 @@ function render() {
     button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
     button.addEventListener('click', event => { event.stopPropagation(); toggle(model, button); });
     toggleCell.append(button);
-    row.append(rankCell, nameCell, trackCell, byCell,
+    row.append(rankCell, nameCell, typeCell, trackCell, byCell,
       makeScore(model.core_percent, 'core'),
       makeScore(model.transfer_percent, 'transfer'),
       makeScore(model.overall_percent, 'overall'),
@@ -199,7 +261,7 @@ function render() {
       const detailRow = element('tr', 'detail-row');
       detailRow.id = `details-${index}`;
       const cell = element('td');
-      cell.colSpan = 8;
+      cell.colSpan = 9;
       cell.append(details(model));
       detailRow.append(cell);
       body.append(detailRow);

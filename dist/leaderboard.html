@@ -10,8 +10,8 @@
   <link rel="icon" href="assets/handson-mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="leaderboard.css?v=20261206b">
-  <script src="leaderboard.js?v=20261206b" defer></script>
+  <link rel="stylesheet" href="leaderboard.css?v=20261206d">
+  <script src="leaderboard.js?v=20261206d" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#ranking">Skip to leaderboard</a>
@@ -64,18 +64,18 @@
       <div class="leaderboard-scroll" tabindex="0" role="region" aria-label="Unified leaderboard table">
         <table class="leaderboard-table">
           <caption class="sr-only">Unified HandsOn leaderboard, percent native task success. Select a score column to sort, or a row to show its protocol and links.</caption>
-          <thead><tr><th scope="col" class="col-rank">Rank</th><th scope="col" class="col-model">Model</th><th scope="col" class="col-track">Track</th><th scope="col" class="col-by">Evaluated by</th><th scope="col" class="col-score"><button type="button" data-sort="core_percent" aria-label="Sort by Core-50 success">Core-50 <span class="sort-icon" aria-hidden="true"></span></button></th><th scope="col" class="col-score"><button type="button" data-sort="transfer_percent" aria-label="Sort by Transfer-16 success">Transfer-16 <span class="sort-icon" aria-hidden="true"></span></button></th><th scope="col" class="col-score" aria-sort="descending"><button type="button" data-sort="overall_percent" aria-label="Sort by overall success">Overall <span class="sort-icon" aria-hidden="true">↓</span></button></th><th scope="col" class="col-toggle"><span class="sr-only">Details</span></th></tr></thead>
-          <tbody id="leaderboard-rows"><tr><td colspan="8" class="loading-row">Loading results…</td></tr></tbody>
+          <thead><tr><th scope="col" class="col-rank">Rank</th><th scope="col" class="col-model">Model</th><th scope="col" class="col-type">Type</th><th scope="col" class="col-track">Track</th><th scope="col" class="col-by">Evaluated by</th><th scope="col" class="col-score"><button type="button" data-sort="core_percent" aria-label="Sort by Core-50 success">Core-50 <span class="sort-icon" aria-hidden="true"></span></button></th><th scope="col" class="col-score"><button type="button" data-sort="transfer_percent" aria-label="Sort by Transfer-16 success">Transfer-16 <span class="sort-icon" aria-hidden="true"></span></button></th><th scope="col" class="col-score" aria-sort="descending"><button type="button" data-sort="overall_percent" aria-label="Sort by overall success">Overall <span class="sort-icon" aria-hidden="true">↓</span></button></th><th scope="col" class="col-toggle"><span class="sr-only">Details</span></th></tr></thead>
+          <tbody id="leaderboard-rows"><tr><td colspan="9" class="loading-row">Loading results…</td></tr></tbody>
         </table>
       </div>
-      <p class="table-note">Overall = (50 × Core-50 + 16 × Transfer-16) / 66. Task-macro success; higher is better. Select a row for its protocol, trial counts and links.</p>
+      <p class="table-note">Overall = (50 × Core-50 + 16 × Transfer-16) / 66. Task-macro success; higher is better. Type: VLA = vision-language-action model; WAM = world action model; VLM agent = prompted vision-language model acting through a controller. Select a row for its protocol, trial counts and links.</p>
     </section>
 
     <section class="leaderboard-detail" aria-labelledby="reading-title">
       <div><p class="eyebrow">Reading the table</p><h2 id="reading-title">One benchmark, declared protocols</h2></div>
       <div class="detail-copy">
         <p>Multi-task checkpoints use 100 planned Core trials and 50 planned Transfer trials per task; zero-shot controllers use ten trials per task. Inputs, control and interaction budgets differ, so the ranks summarize outcomes under each entry's stated protocol. The overall values of the paper's trained checkpoints are derived from manuscript suite rates rounded to one decimal. DP was not evaluated on Transfer-16 and has no overall rank.</p>
-        <p><strong>Evaluated by</strong> names who produced each score: the HandsOn team, or the submitting team, whose run used the released evaluator and was checked by CI and reviewed by the maintainers. All entries are ranked together. A starred entry carries a maintainer note.</p>
+        <p><strong>Evaluated by</strong> names who produced each score: the HandsOn team, or the submitting team, whose run used the released evaluator and was checked by CI and reviewed by the maintainers. All entries are ranked together. A starred entry carries a maintainer note. Each model shows its own logo (or its organization's when it has none) and, under its name, the organization behind it: the submitting organization, or the first-listed affiliation of the model's own release.</p>
         <p><a href="https://github.com/TsinghuaC3I/HandsOn/blob/main/docs/leaderboard.md" target="_blank" rel="noopener noreferrer">Protocol and sources ↗</a><span aria-hidden="true"> · </span><a href="https://github.com/TsinghuaC3I/HandsOn/blob/main/docs/results/leaderboard.json" target="_blank" rel="noopener noreferrer">Download leaderboard data ↗</a></p>
       </div>
     </section>

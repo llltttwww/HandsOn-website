@@ -27,15 +27,19 @@ GPT-6 table contains success rates only. The site displays only measured results
 
 `dist/leaderboard.html` shows the protocol card, a dated Updates list, the top
 three entries and a sortable Core-50, Transfer-16 and overall table that can
-be filtered by track; selecting a row shows its protocol, trial counts and
-links. Its source is `dist/assets/leaderboard.json`, generated in the
+be filtered by track. Each row shows a logo, the model's organization and its
+type (VLA, WAM, VLM agent, ...); selecting a row shows its protocol, trial
+counts and links. Its source is `dist/assets/leaderboard.json`, generated in the
 benchmark repository. The *Evaluated by* column names who produced each
 score (the HandsOn team or the submitting team); all entries are ranked
 together. The page's "Submit results" section links the benchmark
 repository's submission guide (`leaderboard/README.md`). After a submission
 is merged there, copy the benchmark's `docs/results/leaderboard.json` into
 `dist/assets/`, add a dated line to the Updates list in
-`dist/leaderboard.html`, and run `python3 tools/prepare-pages.py`.
+`dist/leaderboard.html`, and run `python3 tools/prepare-pages.py`. Logos are
+64 × 64 PNG tiles in `dist/assets/orgs/`, mapped in `dist/leaderboard.js`
+(`MODEL_LOGOS` for a model family's own mark, otherwise `ORG_LOGOS` by the
+entry's `organization`); an organization without a tile shows its initials.
 
 The page follows the conventional structure of research project pages such as
 RoboCasa and Nerfies, without copying their code or media.

@@ -31,7 +31,7 @@
 .podium-1{border-color:#c9dcea;background:linear-gradient(180deg,#f4f8fb 0,#fff 70%)}
 .podium-head{display:flex;align-items:center;gap:9px;margin-bottom:12px}
 .podium-place{color:var(--muted);font-size:12px;font-weight:600;letter-spacing:.4px;text-transform:uppercase}
-.podium-model{font-size:17px;line-height:1.3;letter-spacing:-.2px}
+.podium-model{display:flex;align-items:center;gap:10px;font-size:17px;line-height:1.3;letter-spacing:-.2px}
 .podium-model a{color:var(--ink)}
 .podium-model a:hover{text-decoration:underline;text-underline-offset:3px}
 .podium-meta{color:var(--muted);font-size:12px;margin-top:4px}
@@ -60,11 +60,12 @@
 .control-group button[aria-pressed=true]{background:var(--ink);color:#fff}
 .control-group button[aria-pressed=true] .sort-icon{color:#fff}
 .leaderboard-scroll{position:relative;overflow-x:auto;border:1px solid var(--line);border-radius:7px}
-.leaderboard-table{width:100%;min-width:880px;table-layout:fixed;border-collapse:collapse;text-align:left;white-space:normal}
+.leaderboard-table{width:100%;min-width:980px;table-layout:fixed;border-collapse:collapse;text-align:left;white-space:normal}
 .leaderboard-table .col-rank{width:70px}
-.leaderboard-table .col-track{width:112px}
-.leaderboard-table .col-by{width:128px}
-.leaderboard-table .col-score{width:14%}
+.leaderboard-table .col-type{width:120px}
+.leaderboard-table .col-track{width:98px}
+.leaderboard-table .col-by{width:122px}
+.leaderboard-table .col-score{width:11.5%}
 .leaderboard-table .col-toggle{width:48px}
 .leaderboard-table thead{background:#f1f5f7}
 .leaderboard-table thead th{font-size:12px;font-weight:700;color:var(--ink)}
@@ -79,14 +80,26 @@
 .model-row.is-open{background:var(--tint)}
 .model-row.is-open>*{border-bottom-color:transparent}
 .model-cell{font-size:14px;line-height:1.3;font-weight:650}
+.model-id{display:flex;align-items:center;gap:12px}
+.model-text{display:flex;flex-direction:column;gap:3px;min-width:0}
 .model-link{color:var(--ink)}
 .model-link:hover{text-decoration:underline;text-underline-offset:3px}
-.model-note{display:none;color:var(--muted);font-size:11px;font-weight:450;margin-top:4px}
+.model-org{color:var(--muted);font-size:12px;font-weight:450}
+.model-note{display:none;color:var(--muted);font-size:11px;font-weight:450}
 .annotation-star{color:var(--warm)}
-.track-tag{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:650;white-space:nowrap}
-.track-multi_task{background:#e8f1f7;color:#2e6a92}
-.track-zero_shot{background:#fbf1e6;color:#8a5a2b}
-.track-single_task{background:#eef1f3;color:#56636d}
+/* Organization logos: one rounded tile per model */
+.org-logo{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:7px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px #e1e7eb}
+.org-logo img{display:block;width:100%;height:100%}
+.org-initials{background:var(--tint);color:var(--ink);font-size:11px;font-weight:700;letter-spacing:.2px}
+.org-empty{visibility:hidden}
+/* Policy type tags */
+.type-tags{display:inline-flex;flex-wrap:wrap;gap:4px}
+.type-tag{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:650;white-space:nowrap}
+.type-vla{background:#e8f1f7;color:#2e6a92}
+.type-wam{background:#e4f1eb;color:#2c6a57}
+.type-agent{background:#fbf1e6;color:#8a5a2b}
+.type-other{background:#eef1f3;color:#56636d}
+.track-cell{color:var(--muted);font-size:13px}
 .by-cell{color:var(--muted);font-size:13px}
 .by-community{color:var(--ink);font-weight:600}
 .score-value{font-size:16px;font-weight:650;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -101,7 +114,7 @@
 .row-toggle:hover{background:#e9eff3;color:var(--ink)}
 .row-toggle svg{width:16px;height:16px;transition:transform .15s}
 .row-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
-.detail-row td{background:var(--tint);padding:2px 16px 18px 86px}
+.detail-row td{background:var(--tint);padding:2px 16px 18px 128px}
 .row-details{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px 28px;margin:0}
 .detail-item dt{color:var(--muted);font-size:10.5px;font-weight:650;letter-spacing:.8px;text-transform:uppercase;margin-bottom:3px}
 .detail-item dd{margin:0;color:var(--text);font-size:13px;line-height:1.55}
@@ -118,6 +131,15 @@
 .detail-copy a{font-weight:600}
 .detail-copy code{font-size:13px;color:var(--ink)}
 
+@media(max-width:1100px){
+  .leaderboard-table{min-width:900px}
+  .leaderboard-table .col-type{width:108px}
+  .leaderboard-table .col-track{width:90px}
+  .leaderboard-table .col-by{width:112px}
+  .leaderboard-table .col-score{width:10%}
+  .leaderboard-table th,.leaderboard-table td{padding-left:12px;padding-right:12px}
+  .detail-row td{padding-left:124px}
+}
 @media(max-width:980px){
   .leaderboard-hero{grid-template-columns:1fr;gap:30px}
 }
@@ -126,7 +148,8 @@
   .podium-card{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"head model score" "head meta split";column-gap:14px;align-items:center;padding:14px 16px}
   .podium-head{grid-area:head;margin:0}
   .podium-place{display:none}
-  .podium-model{grid-area:model;font-size:15px}
+  .podium-model{grid-area:model;font-size:15px;gap:8px}
+  .podium-model .org-logo{width:24px;height:24px;border-radius:6px}
   .podium-meta{grid-area:meta;margin:0}
   .podium-score{grid-area:score;margin:0;justify-self:end}
   .podium-value{font-size:22px}
@@ -154,7 +177,7 @@
   .leaderboard-table tbody .rank-cell{grid-column:1;grid-row:1/3;padding-top:1px}
   .leaderboard-table tbody .model-cell{grid-column:2/5;grid-row:1;margin-bottom:12px}
   .leaderboard-table tbody .toggle-cell{grid-column:5;grid-row:1}
-  .leaderboard-table tbody .track-cell,.leaderboard-table tbody .by-cell{display:none}
+  .leaderboard-table tbody .type-cell,.leaderboard-table tbody .track-cell,.leaderboard-table tbody .by-cell{display:none}
   .leaderboard-table tbody .score-core{grid-column:2;grid-row:2}
   .leaderboard-table tbody .score-transfer{grid-column:3;grid-row:2}
   .leaderboard-table tbody .score-overall{grid-column:4;grid-row:2}
@@ -163,7 +186,9 @@
   .leaderboard-table tbody .score-core::before{content:'Core-50'}
   .leaderboard-table tbody .score-transfer::before{content:'Transfer-16'}
   .leaderboard-table tbody .score-overall::before{content:'Overall'}
-  .model-note{display:block}
+  .model-note{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:3px}
+  .model-id{align-items:flex-start;gap:10px}
+  .model-id .org-logo{width:28px;height:28px;margin-top:1px}
   .rank-badge{min-width:26px;height:22px;font-size:11px}
   .score-value{font-size:14px}
   .score-track{margin-top:5px}
