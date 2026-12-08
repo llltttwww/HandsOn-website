@@ -10,6 +10,7 @@ const LINKS = [['report', 'Report'], ['code', 'Code'], ['checkpoint', 'Weights']
 // Logos in assets/orgs/: a model family's own mark when it has one, otherwise its organization's.
 const MODEL_LOGOS = [[/^OpenWAM\b/i, 'openwam'], [/^HY-Embodied\b/i, 'hunyuan']];
 const ORG_LOGOS = {
+  'LimX Dynamics': 'limx-dynamics',
   'PHANES AI': 'phanes-ai',
   'Anthropic': 'claude', 'Columbia University': 'columbia', 'Dexmal': 'dexmal', 'GigaAI': 'gigaai',
   'HKUST (Guangzhou)': 'hkust-gz', 'National University of Singapore': 'nus', 'OpenAI': 'openai',
