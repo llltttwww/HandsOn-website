@@ -10,8 +10,8 @@
   <link rel="icon" href="assets/handson-mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="leaderboard.css?v=20261206e">
-  <script src="leaderboard.js?v=20261206e" defer></script>
+  <link rel="stylesheet" href="leaderboard.css?v=20261212t">
+  <script src="leaderboard.js?v=20261212t" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#ranking">Skip to leaderboard</a>
@@ -29,6 +29,7 @@
         <h1>Leaderboard</h1>
         <p>Native task success across Core-50, Transfer-16 and the full benchmark. Open to submissions from any team.</p>
         <div class="leaderboard-meta" aria-label="Benchmark coverage"><span><strong>50</strong> Core tasks</span><span><strong>16</strong> Transfer tasks</span><span><strong id="entry-count">–</strong> Entries</span></div>
+        <div class="leaderboard-jumps"><a href="#ranking">Task success ↓</a><a href="#timing">Time per successful trial ↓</a><a href="#submit">Submit results ↓</a></div>
       </div>
       <aside class="hero-panel" aria-label="Protocol and updates">
         <a class="protocol-card" href="https://github.com/TsinghuaC3I/HandsOn/blob/main/leaderboard/README.md" target="_blank" rel="noopener noreferrer">
@@ -72,6 +73,81 @@
         </table>
       </div>
       <p class="table-note">Overall = (50 × Core-50 + 16 × Transfer-16) / 66. Task-macro success; higher is better. Type: VLA = vision-language-action model; WAM = world action model; VLM agent = prompted vision-language model acting through a controller. Select a row for its protocol, trial counts and links.</p>
+    </section>
+
+    <section class="trial-time" id="timing" aria-labelledby="timing-title">
+      <p class="eyebrow">Zero-shot controllers</p>
+      <h2 id="timing-title">Time per successful trial</h2>
+      <p class="time-intro">Each model attempted 660 trials across 66 tasks. Only successful trials enter the timing statistics, and each counts equally. Rankings depend only on success rates.</p>
+
+      <div class="time-definitions">
+        <div>
+          <h3>Simulation time <span>Seconds</span></h3>
+          <p>Divide the number of control steps by 30 to get seconds of simulated action. The simulator pauses while the model decides what to do next.</p>
+        </div>
+        <div>
+          <h3>Wall-clock time <span>Minutes</span></h3>
+          <p>The clock runs from controller start to trial end, including model inference, API waits, rendering and physics. Queue time and environment setup are excluded.</p>
+        </div>
+      </div>
+
+      <div class="time-frame">
+        <table class="time-table">
+          <caption class="sr-only">Successful trials out of 660 and their mean and median durations. Simulation time is in seconds and wall-clock time is in minutes.</caption>
+          <colgroup><col class="time-model"><col class="time-count"></colgroup><colgroup span="2"></colgroup><colgroup span="2"></colgroup>
+          <thead>
+            <tr>
+              <th scope="col" rowspan="2">Model</th>
+              <th scope="col" rowspan="2">Successes / trials</th>
+              <th scope="colgroup" colspan="2" class="time-sim">Simulation time (seconds)</th>
+              <th scope="colgroup" colspan="2" class="time-wall">Wall-clock time (minutes)</th>
+            </tr>
+            <tr><th scope="col">Mean</th><th scope="col">Median</th><th scope="col">Mean</th><th scope="col">Median</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><a href="https://github.com/TsinghuaC3I/HandsOn/blob/main/docs/gpt63-astra-results.md" class="model-link"><span class="org-logo"><img src="assets/orgs/openai.png" width="30" height="30" alt=""></span>GPT-6.3 Astra</a></th>
+              <td>110 / 660</td>
+              <td data-label="Simulation mean">14.13 s</td><td data-label="Simulation median">10.35 s</td>
+              <td data-label="Wall-clock mean">40.29 min</td><td data-label="Wall-clock median">31.71 min</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://github.com/TsinghuaC3I/HandsOn/blob/main/docs/gpt62-astra-results.md" class="model-link"><span class="org-logo"><img src="assets/orgs/openai.png" width="30" height="30" alt=""></span>GPT-6.2 Astra</a></th>
+              <td>51 / 660</td>
+              <td data-label="Simulation mean">11.68 s</td><td data-label="Simulation median">9.93 s</td>
+              <td data-label="Wall-clock mean">28.47 min</td><td data-label="Wall-clock median">22.49 min</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://github.com/TsinghuaC3I/HandsOn/blob/main/docs/gpt6-results.md" class="model-link"><span class="org-logo"><img src="assets/orgs/openai.png" width="30" height="30" alt=""></span>GPT-6 Astra</a></th>
+              <td>29 / 660</td>
+              <td data-label="Simulation mean">12.64 s</td><td data-label="Simulation median">11.50 s</td>
+              <td data-label="Wall-clock mean">69.63 min</td><td data-label="Wall-clock median">25.93 min</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://github.com/TsinghuaC3I/HandsOn/blob/main/docs/fable52-results.md" class="model-link"><span class="org-logo"><img src="assets/orgs/claude.png" width="30" height="30" alt=""></span>Fable 5.2</a></th>
+              <td>29 / 660</td>
+              <td data-label="Simulation mean">11.41 s</td><td data-label="Simulation median">9.30 s</td>
+              <td data-label="Wall-clock mean">40.28 min</td><td data-label="Wall-clock median">25.99 min</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">The mean is the total time spent on successful trials divided by their count. The median is the midpoint of their sorted times. Models succeeded on different tasks, and hardware and API latency varied. GPT-6 used different call budgets across trials. Fable 5.2 includes only successes within the first 100 responses.</p>
+
+      <figure class="time-example">
+        <figcaption>
+          <h3>What accounts for the 40.29 minutes?</h3>
+          <p>Across 110 successful GPT-6.3 Astra trials, the simulator advanced <strong>14.13 seconds</strong> in <strong>40.29 minutes</strong> of real time on average. Model calls and rendering accounted for 98% of that time.</p>
+        </figcaption>
+        <div class="time-breakdown">
+          <div class="time-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+          <ul aria-label="Mean wall-clock time per successful GPT-6.3 Astra trial">
+            <li>Model inference and API wait <strong>21.05 min</strong></li>
+            <li>Rendering <strong>18.61 min</strong></li>
+            <li>Physics and other work <strong>0.63 min</strong></li>
+          </ul>
+        </div>
+      </figure>
     </section>
 
     <section class="leaderboard-detail" aria-labelledby="reading-title">

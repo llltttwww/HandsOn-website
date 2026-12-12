@@ -41,6 +41,15 @@ is merged there, copy the benchmark's `docs/results/leaderboard.json` into
 (`MODEL_LOGOS` for a model family's own mark, otherwise `ORG_LOGOS` by the
 entry's `organization`); an organization without a tile shows its initials.
 
+`leaderboard.html#timing` explains simulation seconds and elapsed minutes for
+successful zero-shot trials. The section uses the four HandsOn team runs from
+the 2026-12-12 snapshot. Each success has equal weight. Use the same trial
+selection as the score for each model, including Fable's 100-response cutoff.
+Compute simulation time as control steps divided by 30 and wall-clock time
+as `wall_seconds` divided by 60. Take means and medians before rounding.
+The GPT-6.3 Astra example splits the mean elapsed time into inference,
+rendering and the remainder. The timing section is independent of rank.
+
 The page follows the conventional structure of research project pages such as
 RoboCasa and Nerfies, without copying their code or media.
 

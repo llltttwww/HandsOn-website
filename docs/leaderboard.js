@@ -328,6 +328,8 @@ fetch('assets/leaderboard.json')
       (community ? ` · ${community} community ${community === 1 ? 'entry' : 'entries'}` : '');
     renderPodium();
     render();
+    // The new rows can push a deep link below the viewport after the initial scroll.
+    document.querySelector('.leaderboard-page section:target')?.scrollIntoView({behavior: 'instant'});
   })
   .catch(() => {
     status.textContent = 'Results unavailable';
