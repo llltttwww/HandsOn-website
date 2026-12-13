@@ -37,13 +37,17 @@ repository's submission guide (`leaderboard/README.md`). After a submission
 is merged there, copy the benchmark's `docs/results/leaderboard.json` into
 `dist/assets/`, add a dated line to the Updates list in
 `dist/leaderboard.html`, and run `python3 tools/prepare-pages.py`. Logos are
-64 × 64 PNG tiles in `dist/assets/orgs/`, mapped in `dist/leaderboard.js`
+square PNG tiles in `dist/assets/orgs/`, mapped in `dist/leaderboard.js`
 (`MODEL_LOGOS` for a model family's own mark, otherwise `ORG_LOGOS` by the
-entry's `organization`); an organization without a tile shows its initials.
+entry's `organization`). An organization without a tile shows its initials.
+The Qwen mark comes from [Qwen](https://qwenlm.github.io/favicon.png).
+
+The website also carries the HandsOn team’s [Qwen4-Max report](dist/qwen4-max.html)
+and [per-task scores](dist/assets/qwen4-max-tasks.csv). Preserve the Qwen4-Max entry
+when refreshing the benchmark export until it includes that result.
 
 `leaderboard.html#timing` explains simulation seconds and elapsed minutes for
-successful zero-shot trials. The section uses the four HandsOn team runs from
-the 2026-12-12 snapshot. Each success has equal weight. Use the same trial
+successful zero-shot trials. The section uses the five HandsOn team runs through 2026-12-13. Each success has equal weight. Use the same trial
 selection as the score for each model, including Fable's 100-response cutoff.
 Compute simulation time as control steps divided by 30 and wall-clock time
 as `wall_seconds` divided by 60. Take means and medians before rounding.

@@ -1,6 +1,6 @@
 {
   "schema": "handson_unified_leaderboard_v1",
-  "updated_utc": "2026-12-12T15:10:46.480595+00:00",
+  "updated_utc": "2026-12-13T14:16:11.159909+00:00",
   "metric": "Native task success; Core-50 and Transfer-16 are task-macro rates. Overall is the 66-task macro mean, weighted by 50 and 16 tasks.",
   "caveat": "Models differ in observations, action interface, interaction budgets and trial counts. Trained-model overall rates are derived from manuscript suite rates rounded to one decimal place.",
   "fable_snapshot_complete_original_audit": false,
@@ -325,6 +325,28 @@
       "contributor": "HandsOn team",
       "ranked": true,
       "organization": "OpenAI",
+      "model_type": [
+        "VLM",
+        "Agent"
+      ]
+    },
+    {
+      "model": "Qwen4-Max (move_eef)",
+      "core_percent": 2.0,
+      "transfer_percent": 0.0,
+      "overall_percent": 1.5151515151515151,
+      "core_successes": 10,
+      "transfer_successes": 0,
+      "core_trials": 500,
+      "transfer_trials": 160,
+      "overall_derived_from_rounded_suite_rates": false,
+      "protocol": "Zero-shot controller with three RGB views and measured robot state. Ten trials per task, up to 100 calls per trial and 32,768 output tokens per call. The client requested medium reasoning effort.",
+      "source": "https://llltttwww.github.io/HandsOn-website/qwen4-max.html",
+      "track": "zero_shot",
+      "evaluation": "handson_team",
+      "contributor": "HandsOn team",
+      "ranked": true,
+      "organization": "Alibaba",
       "model_type": [
         "VLM",
         "Agent"

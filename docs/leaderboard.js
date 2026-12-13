@@ -10,6 +10,7 @@ const LINKS = [['report', 'Report'], ['code', 'Code'], ['checkpoint', 'Weights']
 // Logos in assets/orgs/: a model family's own mark when it has one, otherwise its organization's.
 const MODEL_LOGOS = [[/^OpenWAM\b/i, 'openwam'], [/^HY-Embodied\b/i, 'hunyuan']];
 const ORG_LOGOS = {
+  'Alibaba': 'qwen',
   'LimX Dynamics': 'limx-dynamics',
   'PHANES AI': 'phanes-ai',
   'Anthropic': 'claude', 'Columbia University': 'columbia', 'Dexmal': 'dexmal', 'GigaAI': 'gigaai',
@@ -296,7 +297,7 @@ trackButtons.forEach(button => button.addEventListener('click', () => {
   render();
 }));
 
-fetch('assets/leaderboard.json')
+fetch('assets/leaderboard.json', {cache: 'no-cache'})
   .then(response => {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     return response.json();
