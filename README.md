@@ -42,12 +42,17 @@ square PNG tiles in `dist/assets/orgs/`, mapped in `dist/leaderboard.js`
 entry's `organization`). An organization without a tile shows its initials.
 The Qwen mark comes from [Qwen](https://qwenlm.github.io/favicon.png).
 
+The [Gemini 4 Neon report](dist/gemini-4-neon.html) and its
+[task results](dist/assets/gemini-4-neon-tasks.csv) are hosted on this site.
+Keep the Gemini 4 Neon entry when refreshing the benchmark export until it
+includes this result. The logo comes from [Gemini](https://gemini.google.com/).
+
 The website also carries the HandsOn team’s [Qwen4-Max report](dist/qwen4-max.html)
 and [per-task scores](dist/assets/qwen4-max-tasks.csv). Preserve the Qwen4-Max entry
 when refreshing the benchmark export until it includes that result.
 
 `leaderboard.html#timing` explains simulation seconds and elapsed minutes for
-successful zero-shot trials. The section uses the five HandsOn team runs through 2026-12-13. Each success has equal weight. Use the same trial
+successful zero-shot trials. The section uses the six HandsOn team runs through 2026-12-15. Each success has equal weight. Use the same trial
 selection as the score for each model, including Fable's 100-response cutoff.
 Compute simulation time as control steps divided by 30 and wall-clock time
 as `wall_seconds` divided by 60. Take means and medians before rounding.

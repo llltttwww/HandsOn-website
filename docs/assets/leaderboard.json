@@ -1,6 +1,6 @@
 {
   "schema": "handson_unified_leaderboard_v1",
-  "updated_utc": "2026-12-13T14:16:11.159909+00:00",
+  "updated_utc": "2026-12-15T07:46:35.785097+00:00",
   "metric": "Native task success; Core-50 and Transfer-16 are task-macro rates. Overall is the 66-task macro mean, weighted by 50 and 16 tasks.",
   "caveat": "Models differ in observations, action interface, interaction budgets and trial counts. Trained-model overall rates are derived from manuscript suite rates rounded to one decimal place.",
   "fable_snapshot_complete_original_audit": false,
@@ -262,6 +262,28 @@
       "organization": "HKUST (Guangzhou)",
       "model_type": [
         "VLA"
+      ]
+    },
+    {
+      "model": "Gemini 4 Neon (move_eef)",
+      "core_percent": 9.2,
+      "transfer_percent": 5.0,
+      "overall_percent": 8.181818181818182,
+      "core_successes": 46,
+      "transfer_successes": 8,
+      "core_trials": 500,
+      "transfer_trials": 160,
+      "overall_derived_from_rounded_suite_rates": false,
+      "protocol": "Zero-shot controller with three RGB views and measured robot state. Ten trials per task, up to 100 calls per trial and 16,384 output tokens per call. The model used medium thinking.",
+      "source": "https://llltttwww.github.io/HandsOn-website/gemini-4-neon.html",
+      "track": "zero_shot",
+      "evaluation": "handson_team",
+      "contributor": "HandsOn team",
+      "ranked": true,
+      "organization": "Google DeepMind",
+      "model_type": [
+        "VLM",
+        "Agent"
       ]
     },
     {
