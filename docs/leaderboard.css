@@ -30,6 +30,7 @@
 .podium-card{padding:18px 20px 16px;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
 .podium-1{border-color:#c9dcea;background:linear-gradient(180deg,#f4f8fb 0,#fff 70%)}
 .podium-head{display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.podium-version{margin-left:auto;color:var(--muted);font-size:12px}
 .podium-place{color:var(--muted);font-size:12px;font-weight:600;letter-spacing:.4px;text-transform:uppercase}
 .podium-model{display:flex;align-items:center;gap:10px;font-size:17px;line-height:1.3;letter-spacing:-.2px}
 .podium-model a{color:var(--ink)}
@@ -61,15 +62,19 @@
 .control-group button[aria-pressed=true] .sort-icon{color:#fff}
 .leaderboard-scroll{position:relative;overflow-x:auto;border:1px solid var(--line);border-radius:7px}
 .leaderboard-table{width:100%;min-width:980px;table-layout:fixed;border-collapse:collapse;text-align:left;white-space:normal}
-.leaderboard-table .col-rank{width:70px}
-.leaderboard-table .col-type{width:120px}
-.leaderboard-table .col-track{width:98px}
-.leaderboard-table .col-by{width:122px}
-.leaderboard-table .col-score{width:11.5%}
+.leaderboard-table .col-rank{width:64px}
+.leaderboard-table .col-version{width:84px}
+.leaderboard-table .col-version,.version-cell{text-align:center}
+.version-cell,.mobile-version{color:var(--ink);font-weight:550;white-space:nowrap}
+.version-cell{font-size:13px}
+.leaderboard-table .col-type{width:104px}
+.leaderboard-table .col-track{width:94px}
+.leaderboard-table .col-by{width:116px}
+.leaderboard-table .col-score{width:10.75%}
 .leaderboard-table .col-toggle{width:48px}
 .leaderboard-table thead{background:#f1f5f7}
 .leaderboard-table thead th{font-size:12px;font-weight:700;color:var(--ink)}
-.leaderboard-table th,.leaderboard-table td{padding:14px 16px;border-bottom:1px solid #edf0f2;vertical-align:middle}
+.leaderboard-table th,.leaderboard-table td{padding:14px 12px;border-bottom:1px solid #edf0f2;vertical-align:middle}
 .leaderboard-table .col-score,.leaderboard-table .score-col{text-align:right}
 .leaderboard-table th button{display:inline-flex;align-items:center;justify-content:flex-end;gap:5px;color:inherit;font-size:inherit;font-weight:700;padding:3px 0;width:100%;white-space:nowrap}
 .leaderboard-table th button:hover{color:var(--accent)}
@@ -98,7 +103,7 @@
 .type-vla{background:#e8f1f7;color:#2e6a92}
 .type-wam{background:#e4f1eb;color:#2c6a57}
 .type-agent{background:#fbf1e6;color:#8a5a2b}
-.type-other{background:#eef1f3;color:#56636d}
+.type-other{background:#eef1f3;color:#56636d;white-space:normal;text-align:center}
 .track-cell{color:var(--muted);font-size:13px}
 .by-cell{color:var(--muted);font-size:13px}
 .by-community{color:var(--ink);font-weight:600}
@@ -207,11 +212,13 @@
 
 @media(max-width:1100px){
   .leaderboard-table{min-width:900px}
-  .leaderboard-table .col-type{width:108px}
-  .leaderboard-table .col-track{width:90px}
-  .leaderboard-table .col-by{width:112px}
-  .leaderboard-table .col-score{width:10%}
-  .leaderboard-table th,.leaderboard-table td{padding-left:12px;padding-right:12px}
+  .leaderboard-table .col-rank{width:56px}
+  .leaderboard-table .col-version{width:74px}
+  .leaderboard-table .col-type{width:96px}
+  .leaderboard-table .col-track{width:84px}
+  .leaderboard-table .col-by{width:104px}
+  .leaderboard-table .col-score{width:10.5%}
+  .leaderboard-table th,.leaderboard-table td{padding-left:9px;padding-right:9px}
   .detail-row td{padding-left:124px}
 }
 @media(max-width:980px){
@@ -251,7 +258,7 @@
   .leaderboard-table tbody .rank-cell{grid-column:1;grid-row:1/3;padding-top:1px}
   .leaderboard-table tbody .model-cell{grid-column:2/5;grid-row:1;margin-bottom:12px}
   .leaderboard-table tbody .toggle-cell{grid-column:5;grid-row:1}
-  .leaderboard-table tbody .type-cell,.leaderboard-table tbody .track-cell,.leaderboard-table tbody .by-cell{display:none}
+  .leaderboard-table tbody .version-cell,.leaderboard-table tbody .type-cell,.leaderboard-table tbody .track-cell,.leaderboard-table tbody .by-cell{display:none}
   .leaderboard-table tbody .score-core{grid-column:2;grid-row:2}
   .leaderboard-table tbody .score-transfer{grid-column:3;grid-row:2}
   .leaderboard-table tbody .score-overall{grid-column:4;grid-row:2}
@@ -271,4 +278,9 @@
   .row-details{grid-template-columns:1fr;gap:10px}
   .leaderboard-detail{display:block;margin-top:48px;padding-top:35px}
   .leaderboard-detail h2{margin-bottom:18px}
+}
+@media(max-width:560px){
+  .podium-card{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"head score" "model model" "meta meta" "split split";row-gap:4px}
+  .podium-version{margin-left:0}
+  .podium-split{justify-self:start}
 }

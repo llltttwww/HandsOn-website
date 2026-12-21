@@ -30,7 +30,10 @@ three entries and a sortable Core-50, Transfer-16 and overall table that can
 be filtered by track. Each row shows a logo, the model's organization and its
 type (VLA, WAM, VLM agent, ...); selecting a row shows its protocol, trial
 counts and links. Its source is `dist/assets/leaderboard.json`, generated in the
-benchmark repository. The *Evaluated by* column names who produced each
+benchmark repository. The *HandsOn version* column uses each entry's
+`evaluator_version` field. The historical scores use `v1.0`. Preserve the
+field when updating the two site-only entries as well.
+The *Evaluated by* column names who produced each
 score (the HandsOn team or the submitting team); all entries are ranked
 together. The page's "Submit results" section links the benchmark
 repository's submission guide (`leaderboard/README.md`). After a submission

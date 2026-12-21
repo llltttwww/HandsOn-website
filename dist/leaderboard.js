@@ -1,4 +1,5 @@
 const body = document.querySelector('#leaderboard-rows');
+const columnCount = body.closest('table').tHead.rows[0].cells.length;
 const status = document.querySelector('#snapshot-status');
 const podium = document.querySelector('#podium');
 const entryCount = document.querySelector('#entry-count');
@@ -185,6 +186,7 @@ function renderPodium() {
     const card = element('li', `podium-card podium-${place}`);
     const head = element('div', 'podium-head');
     head.append(rankBadge(model), element('span', 'podium-place', PLACES[place - 1] ?? `${place}th`));
+    if (model.evaluator_version) head.append(element('span', 'podium-version', `HandsOn ${model.evaluator_version}`));
     const name = element('h3', 'podium-model');
     name.append(orgLogo(model), modelName(model));
     const kind = modelTypes(model).map(([label]) => label).join(' + ');
@@ -216,7 +218,7 @@ function render() {
   if (!rows.length) {
     const row = element('tr');
     const cell = element('td', 'loading-row', 'No entries in this track yet.');
-    cell.colSpan = 9;
+    cell.colSpan = columnCount;
     row.append(cell);
     body.append(row);
   }
@@ -233,10 +235,12 @@ function render() {
     text.append(modelName(model));
     if (model.organization) text.append(element('span', 'model-org', model.organization));
     const mobileNote = element('span', 'model-note');
+    if (model.evaluator_version) mobileNote.append(element('span', 'mobile-version', `HandsOn ${model.evaluator_version}`));
     mobileNote.append(typeTags(model), element('span', '', `${trackName(model)} · by ${contributor(model)}`));
     text.append(mobileNote);
     identity.append(orgLogo(model), text);
     nameCell.append(identity);
+    const versionCell = element('td', 'version-cell', model.evaluator_version ?? '—');
     const typeCell = element('td', 'type-cell');
     typeCell.append(typeTags(model));
     const trackCell = element('td', 'track-cell', trackName(model));
@@ -251,7 +255,7 @@ function render() {
     button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
     button.addEventListener('click', event => { event.stopPropagation(); toggle(model, button); });
     toggleCell.append(button);
-    row.append(rankCell, nameCell, typeCell, trackCell, byCell,
+    row.append(rankCell, nameCell, versionCell, typeCell, trackCell, byCell,
       makeScore(model.core_percent, 'core'),
       makeScore(model.transfer_percent, 'transfer'),
       makeScore(model.overall_percent, 'overall'),
@@ -265,7 +269,7 @@ function render() {
       const detailRow = element('tr', 'detail-row');
       detailRow.id = `details-${index}`;
       const cell = element('td');
-      cell.colSpan = 9;
+      cell.colSpan = columnCount;
       cell.append(details(model));
       detailRow.append(cell);
       body.append(detailRow);

@@ -71,6 +71,10 @@ const path = require('node:path');
  assert(parts.length===3&&Math.abs(parts.reduce((sum,t)=>sum+parseFloat(t),0)-parseFloat(avg))<0.01,'Mean time breakdown');
  assert(await page.locator('#leaderboard-rows tr.model-row').count()===leaderboardRows,'Leaderboard model count');
  assert(await page.locator('#leaderboard-rows .by-cell').count()===leaderboardRows,'Leaderboard evaluated-by cells');
+ const displayed=await page.locator('#leaderboard-rows tr.model-row').evaluateAll(rows=>rows.map(row=>[
+  row.querySelector('.row-toggle').dataset.toggle,row.querySelector('.version-cell').textContent
+ ]));
+ assert(displayed.every(([index,version])=>version&&version===board.models[index].evaluator_version),'HandsOn version per score');
  assert(await page.locator('#leaderboard-rows .org-logo img').count()===leaderboardRows,'Leaderboard logos');
  assert(await page.locator('#leaderboard-rows .model-org').count()===leaderboardRows,'Leaderboard organizations');
  assert((await page.locator('#leaderboard-rows tr.model-row').first().locator('.type-cell').innerText()).includes('WAM'),'Model type tag');
@@ -103,6 +107,7 @@ const path = require('node:path');
  await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Leaderboard mobile overflow');
  assert(await page.locator('#leaderboard-rows tr.model-row').count()===leaderboardRows,'Leaderboard mobile rows');
+ assert(await page.locator('#leaderboard-rows .mobile-version:visible').count()===leaderboardRows,'HandsOn version on mobile');
  assert(await page.locator('#leaderboard-rows tr.model-row').first().locator('.score-core').isVisible(),'Core score visible on mobile');
  await page.locator('.rank-by [data-sort="transfer_percent"]').click();
  assert((await page.locator('#leaderboard-rows tr.model-row').first().innerText()).includes('GPT-6.3 Astra'),'Mobile transfer sort');
