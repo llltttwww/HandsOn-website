@@ -1,4 +1,4 @@
-# HandsOn project website
+# HandsOn project website · ICLR 2027
 
 Live homepage: https://llltttwww.github.io/HandsOn-website/
 
@@ -87,9 +87,9 @@ The HandsOn project mark and small NatureWill header logo are retained. Image co
 preserves the exact extracted text of every page; hashes and provenance are in
 `tools/paper-source.json`.
 Author order, affiliations, and contribution markers are in `tools/author-source.json`.
-The Paper links and BibTeX citation use the published arXiv record
-`2610.26765` (DOI `10.48550/arXiv.2610.26765`, category `cs.RO`).
-The single Paper button links to the official arXiv abstract page.
+HandsOn was accepted at [ICLR 2027](https://iclr.cc/Conferences/2027).
+Keep the conference BibTeX in sync with the [benchmark repository](https://github.com/TsinghuaC3I/HandsOn#-citation).
+The Paper button links to the [arXiv version](https://arxiv.org/abs/2610.26765).
 
 The overview film (`dist/assets/overview.mp4`) is the 1080p cut of the separately maintained
 `handson-promo-2min` project (deliverable `out/HandsOn_promo_2min.mp4`), re-encoded for the page

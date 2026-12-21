@@ -14,6 +14,12 @@
 
 /* Official NatureWill logotype, shared with the manuscript and repository. */
 .hero{position:relative}
+.hero h1{margin-bottom:16px}
+.hero .venue{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:17px;font-size:20px;line-height:1.35;letter-spacing:.06em;font-weight:700}
+.venue::before,.venue::after{content:"";width:38px;height:1px;background:#a2cbd0}
+.venue a{color:#176f7f}
+.venue a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+@media(max-width:600px){.hero h1{margin-bottom:13px}.hero .venue{font-size:17px;gap:11px;margin-bottom:14px}.venue::before,.venue::after{width:28px}}
 .company-logo{position:absolute;top:14px;left:28px;width:120px;height:auto}
 @media(max-width:600px){.company-logo{top:9px;left:20px;width:96px}}
 @media(max-width:600px){.site-header nav a:nth-child(3),.site-header nav a:nth-child(5){display:none}.site-header nav{gap:13px}}
