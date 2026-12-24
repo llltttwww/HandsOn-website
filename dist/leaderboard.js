@@ -2,7 +2,11 @@ const body = document.querySelector('#leaderboard-rows');
 const columnCount = body.closest('table').tHead.rows[0].cells.length;
 const status = document.querySelector('#snapshot-status');
 const podium = document.querySelector('#podium');
-const entryCount = document.querySelector('#entry-count');
+const chartSummary = document.querySelector('#chart-summary');
+const chartGrid = document.querySelector('#chart-grid');
+const chartBars = document.querySelector('#chart-bars');
+const suiteButtons = [...document.querySelectorAll('[data-suite]')];
+const TASK_COUNTS = {overall: 66, core: 50, transfer: 16};
 const sortButtons = [...document.querySelectorAll('[data-sort]')];
 const trackButtons = [...document.querySelectorAll('[data-track]')];
 const TRACKS = {multi_task: 'Multi-task', single_task: 'Single-task', zero_shot: 'Zero-shot'};
@@ -19,6 +23,14 @@ const ORG_LOGOS = {
   'HKUST (Guangzhou)': 'hkust-gz', 'National University of Singapore': 'nus', 'OpenAI': 'openai',
   'Physical Intelligence': 'physical-intelligence', 'Robbyant': 'robbyant', 'Tencent': 'tencent',
   'Tsinghua University': 'tsinghua',
+};
+// Match the logo tiles, so a model keeps its color when the order changes.
+const CHART_COLORS = {
+  'phanes-ai': '#6253cf', 'limx-dynamics': '#d84730', gigaai: '#25384e',
+  openwam: '#2364c7', tsinghua: '#a14395', 'physical-intelligence': '#363649',
+  openai: '#202124', dexmal: '#078377', robbyant: '#5158da', hunyuan: '#0077c9',
+  'hkust-gz': '#a0620b', gemini: '#3269df', claude: '#bf583a', qwen: '#714ad6',
+  columbia: '#23618d',
 };
 const TYPE_LABELS = {VLA: 'VLA', WAM: 'WAM', DP: 'Diffusion policy', IL: 'Imitation', VLM: 'VLM', LLM: 'LLM', Agent: 'Agent', RL: 'RL', Other: 'Other'};
 const TYPE_KINDS = {VLA: 'vla', WAM: 'wam', VLM: 'agent', LLM: 'agent', Agent: 'agent'};
@@ -178,9 +190,73 @@ function details(model) {
   return list;
 }
 
+function showResult(model) {
+  if (track !== 'all' && track !== model.track) track = 'all';
+  open.add(model);
+  render();
+  const button = body.querySelector(`[data-toggle="${models.indexOf(model)}"]`);
+  button.focus({preventScroll: true});
+  button.closest('tr').scrollIntoView({block: 'center'});
+}
+
+function byScore(key, highestFirst = true) {
+  return (a, b) => {
+    const left = a[key] ?? null;
+    const right = b[key] ?? null;
+    if (left === right) return a.model.localeCompare(b.model);
+    if (left === null) return 1;
+    if (right === null) return -1;
+    return highestFirst ? right - left : left - right;
+  };
+}
+
+function renderChart(selected) {
+  const suite = selected.dataset.suite;
+  const key = `${suite}_percent`;
+  // DP has a Core result only. Missing measurements must never look like zeroes.
+  const entries = suite === 'overall' ? [...rank.keys()] :
+    models.filter(model => Number.isFinite(model[key])).sort(byScore(key));
+  suiteButtons.forEach(button => button.setAttribute('aria-pressed', String(button === selected)));
+  chartGrid.replaceChildren();
+  chartBars.replaceChildren();
+  chartBars.parentElement.hidden = !entries.length;
+  if (!entries.length) {
+    chartSummary.textContent = 'No results for this suite yet.';
+    return;
+  }
+  chartSummary.textContent = `${entries.length} models · ${TASK_COUNTS[suite]} tasks · Higher is better`;
+  const best = entries[0][key];
+  const step = best <= 10 ? 2 : best <= 25 ? 5 : best <= 50 ? 10 : 20;
+  const ceiling = Math.max(step, Math.ceil(best / step) * step);
+  for (let tick = 0; tick <= ceiling; tick += step) {
+    const line = element('span', 'chart-tick', `${tick}%`);
+    line.style.bottom = `${100 * tick / ceiling}%`;
+    chartGrid.append(line);
+  }
+  entries.forEach(model => {
+    const item = element('li');
+    const button = element('button', 'chart-model');
+    button.type = 'button';
+    button.title = `${model.model} · ${trackName(model)} · ${selected.textContent} ${percent(model[key])} — Show details`;
+    button.setAttribute('aria-label', button.title);
+    button.addEventListener('click', () => showResult(model));
+    const bar = element('span', 'chart-bar');
+    const ratio = model[key] / ceiling;
+    bar.style.setProperty('--score', `${ratio * 100}%`);
+    bar.style.setProperty('--color', CHART_COLORS[logoFile(model)] ?? 'var(--accent)');
+    const value = element('span', 'chart-value', model[key].toFixed(1));
+    if (ratio < 0.10) bar.classList.add('is-short');
+    bar.append(value);
+    const label = element('span', 'chart-name', model.model.replace(/ \(move_eef\)$/, ''));
+    button.append(bar, orgLogo(model), label);
+    item.append(button);
+    chartBars.append(item);
+  });
+}
+
 function renderPodium() {
   podium.replaceChildren();
-  const top = models.filter(isRanked).sort((a, b) => rank.get(a) - rank.get(b)).slice(0, 3);
+  const top = [...rank.keys()].slice(0, 3);
   top.forEach(model => {
     const place = rank.get(model);
     const card = element('li', `podium-card podium-${place}`);
@@ -206,14 +282,7 @@ function toggle(model, button) {
 }
 
 function render() {
-  const rows = models.filter(model => track === 'all' || model.track === track).sort((a, b) => {
-    const left = a[sortKey] ?? null;
-    const right = b[sortKey] ?? null;
-    if (left === null && right === null) return a.model.localeCompare(b.model);
-    if (left === null) return 1;
-    if (right === null) return -1;
-    return (descending ? right - left : left - right) || a.model.localeCompare(b.model);
-  });
+  const rows = models.filter(model => track === 'all' || model.track === track).sort(byScore(sortKey, descending));
   body.replaceChildren();
   if (!rows.length) {
     const row = element('tr');
@@ -317,8 +386,7 @@ fetch('assets/leaderboard.json', {cache: 'no-cache'})
       scale[column] = Math.max(1, Math.ceil(best * 1.03));
     }
     // Ranks follow overall success; ties share a rank when their displayed values are equal.
-    const ranked = models.filter(isRanked)
-      .sort((a, b) => b.overall_percent - a.overall_percent || a.model.localeCompare(b.model));
+    const ranked = models.filter(isRanked).sort(byScore('overall_percent'));
     ranked.forEach((model, index) => {
       const previous = ranked[index - 1];
       const tied = previous && previous.overall_percent.toFixed(1) === model.overall_percent.toFixed(1);
@@ -329,7 +397,8 @@ fetch('assets/leaderboard.json', {cache: 'no-cache'})
     const latest = [data.updated_utc.slice(0, 10), ...noted].sort().pop();
     const day = new Intl.DateTimeFormat('en', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'}).format(new Date(`${latest}T00:00:00Z`));
     const community = models.filter(model => (model.evaluation ?? 'handson_team') !== 'handson_team').length;
-    entryCount.textContent = String(models.length);
+    renderChart(suiteButtons[0]);
+    suiteButtons.forEach(button => button.addEventListener('click', () => renderChart(button)));
     status.textContent = `Updated ${day} · ${models.length} entries · ${ranked.length} ranked` +
       (community ? ` · ${community} community ${community === 1 ? 'entry' : 'entries'}` : '');
     renderPodium();
@@ -339,5 +408,9 @@ fetch('assets/leaderboard.json', {cache: 'no-cache'})
   })
   .catch(() => {
     status.textContent = 'Results unavailable';
-    body.querySelector('.loading-row').textContent = 'The leaderboard could not load. See the GitHub results linked below.';
+    chartSummary.textContent = 'Results unavailable. See the sources below.';
+    chartBars.parentElement.hidden = true;
+    suiteButtons.forEach(button => button.disabled = true);
+    const loading = body.querySelector('.loading-row');
+    if (loading) loading.textContent = 'The leaderboard could not load. See the GitHub results linked below.';
   });

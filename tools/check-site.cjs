@@ -62,6 +62,30 @@ const path = require('node:path');
  await page.locator('#leaderboard-rows tr.model-row').first().waitFor();
  const board=await (await context.request.get(new URL('assets/leaderboard.json',base).href)).json();
  const leaderboardRows=board.models.length;
+ const checkChart=async suite=>{
+  const key=suite+'_percent';
+  const expected=board.models.filter(m=>m[key]!=null&&(suite!=='overall'||m.ranked!==false))
+   .sort((a,b)=>b[key]-a[key]||a.model.localeCompare(b.model));
+  assert(await page.locator('[data-suite="'+suite+'"]').getAttribute('aria-pressed')==='true','Selected suite '+suite);
+  const bars=await page.locator('#chart-bars button').evaluateAll(buttons=>buttons.map(button=>{
+   const bar=button.querySelector('.chart-bar').getBoundingClientRect();
+   const logo=button.querySelector('img');
+   return {label:button.getAttribute('aria-label'),value:button.querySelector('.chart-value').textContent,
+    length:getComputedStyle(button).display==='grid'?bar.width:bar.height,logo:!logo||logo.naturalWidth>0};
+  }));
+  assert(bars.length===expected.length,'Chart model count for '+suite);
+  bars.forEach((b,i)=>{
+   const m=expected[i];
+   assert(b.logo&&b.label.startsWith(m.model+' ·')&&b.value===m[key].toFixed(1),'Chart label and score for '+m.model);
+   assert(Math.abs(b.length-bars[0].length*m[key]/(expected[0][key]||1))<1,'Proportional bar for '+m.model);
+  });
+ };
+ await checkChart('overall');
+ await page.screenshot({path:path.join(out,'leaderboard-chart.png')});
+ for(const suite of ['core','transfer','overall']){
+  await page.locator('[data-suite="'+suite+'"]').click();
+  await checkChart(suite);
+ }
  const timing=page.locator('#timing tbody tr');
  assert(await timing.count()===6,'Successful trial timing rows');
  for(const row of await timing.all()){
@@ -99,6 +123,10 @@ const path = require('node:path');
  assert((await qwen.locator('.score-value').allTextContents()).join(' ')==='2.0% 0.0% 1.5%','Qwen4-Max suite scores');
  assert((await timing.filter({hasText:'Qwen4-Max'}).locator('td').allTextContents()).join('|')==='10 / 660|14.55 s|12.72 s|35.81 min|30.96 min','Qwen4-Max successful trials');
  assert((await page.locator('#leaderboard-rows tr.model-row').first().innerText()).includes('GPT-6.3 Astra'),'Zero-shot overall sort');
+ await page.locator('#chart-bars button').nth(1).focus();
+ await page.keyboard.press('Enter');
+ assert(await page.locator('[data-track="all"]').getAttribute('aria-pressed')==='true','Chart reveals a filtered model');
+ assert(await page.locator('.model-row.is-open .row-toggle:focus').count()===1&&await page.locator('tr.detail-row').count()===2,'Chart opens and focuses the model details');
  await page.locator('[data-track="all"]').click();
  await page.getByRole('button',{name:'Sort by Transfer-16 success'}).click();
  assert((await page.locator('#leaderboard-rows tr.model-row').first().innerText()).includes('GPT-6.3 Astra'),'Transfer sort');
@@ -111,6 +139,8 @@ const path = require('node:path');
  await page.screenshot({path:path.join(out,'timing-mobile.png')});
  await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Leaderboard mobile overflow');
+ await checkChart('overall');
+ await page.screenshot({path:path.join(out,'leaderboard-chart-mobile.png')});
  assert(await page.locator('#leaderboard-rows tr.model-row').count()===leaderboardRows,'Leaderboard mobile rows');
  assert(await page.locator('#leaderboard-rows .mobile-version:visible').count()===leaderboardRows,'HandsOn version on mobile');
  assert(await page.locator('#leaderboard-rows tr.model-row').first().locator('.score-core').isVisible(),'Core score visible on mobile');

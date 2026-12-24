@@ -1,21 +1,72 @@
-.leaderboard-page{padding-top:64px;padding-bottom:90px}
+.leaderboard-page{padding-top:38px;padding-bottom:90px}
+.leaderboard-heading,.chart-heading{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.leaderboard-heading h1{font-size:36px}
+.leaderboard-jumps{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px;font-weight:550}
+.leaderboard-jumps a:hover,.time-table a:hover{text-decoration:underline;text-underline-offset:3px}
+.site-header [aria-current=page]{color:var(--ink);font-weight:650}
 
-/* Hero: title and coverage on the left, protocol and updates on the right */
-.leaderboard-hero{display:grid;grid-template-columns:minmax(0,1fr) 410px;gap:56px;align-items:start}
-.leaderboard-heading h1{font-size:42px;letter-spacing:0}
-.leaderboard-heading>p:not(.eyebrow){color:var(--muted);font-size:18px;margin-top:14px;max-width:560px}
-.leaderboard-meta{display:flex;flex-wrap:wrap;gap:40px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:34px;padding:20px 0;color:var(--muted);font-size:14px}
-.leaderboard-meta span{display:flex;align-items:baseline;gap:8px}
-.leaderboard-meta strong{color:var(--ink);font-size:24px;line-height:1;font-variant-numeric:tabular-nums}
-.hero-panel{display:flex;flex-direction:column;gap:14px}
-.protocol-card{display:grid;gap:4px;padding:18px 20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--tint);color:var(--text);transition:border-color .15s,background .15s}
-.protocol-card:hover{border-color:#b9cfdf;background:#f1f6f9;color:var(--text)}
-.protocol-label{font-size:11px;font-weight:650;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent)}
-.protocol-card strong{color:var(--ink);font-size:18px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-weight:600}
-.protocol-copy{color:var(--muted);font-size:13px;line-height:1.55}
-.protocol-link{color:var(--accent);font-size:13px;font-weight:600;margin-top:4px}
-.updates{padding:16px 20px 14px;border:1px solid var(--line);border-radius:var(--radius)}
-.updates-title{font-size:11px;font-weight:650;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+/* The overview always compares all measured models in the chosen suite. */
+.success-chart{border:1px solid #d8e0e6;border-radius:16px;padding:26px 30px 22px;margin-top:24px}
+.chart-heading h2{display:flex;align-items:center;gap:11px;font-size:27px;letter-spacing:-.5px}
+.chart-heading h2::before{content:"";width:17px;height:17px;background:#4198ac;border-radius:3px}
+#chart-summary{margin-top:5px;font-size:15px;color:var(--muted)}
+.chart-tabs{display:flex;background:#f0f4f7;border-radius:9px;padding:4px;gap:2px}
+.chart-tabs button{border-radius:6px;padding:7px 15px;font-size:14px;font-weight:550;line-height:1.5;color:#536472}
+.chart-tabs button:hover{color:var(--ink)}
+.chart-tabs [aria-pressed=true]{color:var(--ink);background:white;box-shadow:0 1px 4px #18344924;font-weight:650}
+.chart-plot{--plot-height:clamp(250px,33vh,330px);position:relative;margin:32px 0 0 46px;padding-bottom:156px}
+#chart-grid{position:absolute;inset:0 0 auto;height:var(--plot-height)}
+.chart-tick{position:absolute;left:-46px;right:0;display:flex;align-items:center;justify-content:end;gap:12px;transform:translateY(50%);color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.chart-tick::after{content:"";width:calc(100% - 46px);height:1px;background:repeating-linear-gradient(to right,#ccd4db 0 4px,transparent 4px 9px)}
+.chart-tick:first-child::after{background:#ced8df}
+#chart-bars{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);height:var(--plot-height)}
+.chart-model{position:relative;display:flex;width:100%;height:100%;flex-direction:column;align-items:center;justify-content:end;padding:0;line-height:1.2;color:var(--ink);border-radius:5px}
+.chart-bar{display:grid;place-items:center;position:relative;width:76%;max-width:54px;height:var(--score);background:var(--color);border-radius:7px 7px 0 0}
+.chart-value{font-size:clamp(13px,1.32vw,16px);font-weight:650;letter-spacing:-.3px;font-variant-numeric:tabular-nums;color:white}
+.is-short .chart-value{position:absolute;bottom:calc(100% + 5px);color:var(--ink)}
+.chart-model .org-logo{position:absolute;top:calc(100% + 11px);box-shadow:none;width:26px;height:26px;border-radius:4px}
+.chart-name{position:absolute;right:50%;top:calc(100% + 50px);transform-origin:right center;transform:translateY(-50%) rotate(-55deg);font-size:15px;line-height:1.12;font-weight:550;text-align:right;width:max-content;max-width:112px;overflow-wrap:anywhere;text-wrap:balance}
+@media(min-width:901px){
+  .chart-model .org-logo:has(img[src$="/phanes-ai.png"]){width:min(100%,50px)}
+  .chart-model img[src$="/phanes-ai.png"]{object-fit:cover}
+}
+.chart-model:is(:hover,:focus-visible) .chart-name{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.chart-model:is(:hover,:focus-visible) .chart-bar{filter:brightness(1.12)}
+@media(max-width:1000px){
+  .leaderboard-heading h1{font-size:32px}
+  .leaderboard-jumps{column-gap:17px}
+  .chart-name{font-size:14px}
+  .success-chart{padding-inline:22px}
+}
+@media(max-width:900px){
+  .leaderboard-heading{align-items:start;flex-direction:column;gap:10px}
+  .chart-plot{padding:0;margin:20px 0 0}
+  #chart-grid{display:none}
+  #chart-bars{display:block;height:auto}
+  .chart-model{display:grid;grid-template-columns:24px minmax(150px,28%) 1fr;align-items:center;gap:10px;padding:6px 56px 6px 0;min-height:36px}
+  .chart-model .org-logo{position:static;width:22px;height:22px}
+  .chart-name{position:static;width:auto;max-width:none;transform:none;text-align:left}
+  .chart-bar{grid-area:1/3;position:static;width:var(--score);max-width:none;height:16px;border-radius:0 4px 4px 0}
+  .chart-model .chart-value{position:absolute;right:0;bottom:auto;color:var(--ink);font-size:14px}
+  .chart-value::after{content:"%"}
+}
+@media(max-width:600px){
+  .leaderboard-heading h1{font-size:29px}
+  .leaderboard-jumps{gap:4px clamp(11px,4vw,18px);font-size:13px}
+  .success-chart{margin-top:18px;padding:19px 16px 13px}
+  .chart-heading{flex-direction:column;align-items:stretch;gap:14px}
+  .chart-heading h2{font-size:23px;gap:9px}
+  .chart-heading h2::before{width:14px;height:14px}
+  #chart-summary{font-size:14px}
+  .chart-tabs button{flex:1;padding:7px 0;font-size:13px}
+  .chart-plot{margin-top:12px}
+  .chart-model{grid-template-columns:20px minmax(0,min(48%,128px)) 1fr;gap:7px;min-height:32px;padding-right:45px}
+  .chart-model .org-logo{width:20px;height:20px}
+  .chart-model .chart-value,.chart-name{font-size:13px}
+  .chart-bar{height:14px}
+}
+
+/* Dated updates */
 .updates-list{list-style:none;margin:0;padding:0;display:grid;gap:9px}
 .updates-list li{display:grid;grid-template-columns:78px minmax(0,1fr);gap:10px;font-size:13px;line-height:1.5}
 .updates-list time{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;padding-top:1px}
@@ -25,7 +76,7 @@
 .updates-note{color:var(--muted);font-size:11px;margin-top:10px}
 
 /* Top three */
-.podium-section{margin-top:46px}
+.podium-section{margin-top:24px}
 .podium{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .podium-card{padding:18px 20px 16px;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
 .podium-1{border-color:#c9dcea;background:linear-gradient(180deg,#f4f8fb 0,#fff 70%)}
@@ -50,7 +101,6 @@
 /* Ranking table */
 .leaderboard-section{padding-top:58px}
 .ranking-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:18px}
-.ranking-heading .eyebrow{margin-bottom:7px}
 .ranking-heading h2{font-size:28px;letter-spacing:0}
 .snapshot-status{color:var(--muted);font-size:12px;text-align:right}
 .table-controls{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;margin-bottom:12px}
@@ -129,8 +179,6 @@
 .table-note{color:var(--muted);font-size:12px;margin-top:12px}
 
 /* Successful zero-shot trials. Each time column keeps its unit on mobile. */
-.leaderboard-jumps{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:20px;font-size:14px;font-weight:600}
-.leaderboard-jumps a:hover,.time-table a:hover{text-decoration:underline;text-underline-offset:3px}
 .trial-time{margin-top:60px;padding-top:42px;border-top:1px solid var(--line);--sim:#256688;--wall:#94532a}
 .trial-time .eyebrow{margin-bottom:7px}
 .trial-time h2{font-size:28px;letter-spacing:0}
@@ -221,9 +269,6 @@
   .leaderboard-table th,.leaderboard-table td{padding-left:9px;padding-right:9px}
   .detail-row td{padding-left:124px}
 }
-@media(max-width:980px){
-  .leaderboard-hero{grid-template-columns:1fr;gap:30px}
-}
 @media(max-width:760px){
   .podium{grid-template-columns:1fr;gap:10px}
   .podium-card{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"head model score" "head meta split";column-gap:14px;align-items:center;padding:14px 16px}
@@ -234,15 +279,10 @@
   .podium-meta{grid-area:meta;margin:0}
   .podium-score{grid-area:score;margin:0;justify-self:end}
   .podium-value{font-size:22px}
-  .podium-label{display:none}
   .podium-split{grid-area:split;margin:0;justify-self:end;font-size:11px}
 }
 @media(max-width:700px){
-  .leaderboard-page{padding-top:40px;padding-bottom:60px}
-  .leaderboard-heading h1{font-size:34px}
-  .leaderboard-heading>p:not(.eyebrow){font-size:16px}
-  .leaderboard-meta{gap:16px 22px;margin-top:26px;padding:16px 0;font-size:12px}
-  .leaderboard-meta strong{font-size:20px}
+  .leaderboard-page{padding-top:24px;padding-bottom:60px}
   .updates-list li{grid-template-columns:1fr;gap:0}
   .leaderboard-section{padding-top:40px}
   .ranking-heading{align-items:start;flex-direction:column;gap:8px}

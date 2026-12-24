@@ -25,9 +25,16 @@ manuscript; DP is reported separately with its comparison caveat. GPT-6
 success is shown with its own sample and interaction budgets. The Transfer-16
 GPT-6 table contains success rates only. The site displays only measured results.
 
-`dist/leaderboard.html` shows the protocol card, a dated Updates list, the top
-three entries and a sortable Core-50, Transfer-16 and overall table that can
-be filtered by track. Each row shows a logo, the model's organization and its
+`dist/leaderboard.html` opens with a success-rate chart. It shows overall
+rankings by default. Core-50 and Transfer-16 each show all measured scores
+for that suite, including zeroes. The DP reference appears only on Core-50.
+Select a bar to open that model's details in the full table. The chart uses
+the same data and logos as the table and switches to horizontal bars on
+narrow screens. Table filters and sorting apply only to the table.
+
+Below the chart are the overall top three, the full table with track filters,
+timing results, protocol notes, dated updates and submission instructions.
+Each row shows a logo, the model's organization and its
 type (VLA, WAM, VLM agent, ...); selecting a row shows its protocol, trial
 counts and links. Its source is `dist/assets/leaderboard.json`, generated in the
 benchmark repository. The *HandsOn version* column uses each entry's
@@ -145,6 +152,6 @@ SITE_URL=https://llltttwww.github.io/HandsOn-website/ node tools/check-site.cjs
 
 Requires Playwright and a browser. `PLAYWRIGHT_MODULE` and `BROWSER_PATH` may point
 to existing installations. Checks cover the 66-task gallery, search, dialogs,
-result tabs, citation copy, image loading, video playback, PDF download, and
-mobile/tablet overflow. Review rendered PDF pages and changed film scenes before
+result tabs, citation copy, image loading, video playback, PDF download,
+leaderboard bars and model details, and mobile/tablet overflow. Review rendered PDF pages and changed film scenes before
 publishing. `tools/qa/` is local-only and is not part of the public repository.

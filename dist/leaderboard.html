@@ -10,11 +10,11 @@
   <link rel="icon" href="assets/handson-mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="leaderboard.css?v=20261221v">
-  <script src="leaderboard.js?v=20261221v" defer></script>
+  <link rel="stylesheet" href="leaderboard.css?v=20261224a">
+  <script src="leaderboard.js?v=20261224a" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#ranking">Skip to leaderboard</a>
+  <a class="skip-link" href="#chart">Skip to leaderboard</a>
   <header class="site-header">
     <div class="nav-inner">
       <a href="index.html" class="brand" aria-label="HandsOn home"><img src="assets/handson-mark.svg" alt="" width="28" height="28"><span><span class="brand-hands">Hands</span>On</span></a>
@@ -23,39 +23,33 @@
     </div>
   </header>
   <main id="leaderboard" class="leaderboard-page wrap">
-    <div class="leaderboard-hero">
-      <div class="leaderboard-heading">
-        <p class="eyebrow">HandsOn benchmark / 66 tasks</p>
-        <h1>Leaderboard</h1>
-        <p>Native task success across Core-50, Transfer-16 and the full benchmark. Open to submissions from any team.</p>
-        <div class="leaderboard-meta" aria-label="Benchmark coverage"><span><strong>50</strong> Core tasks</span><span><strong>16</strong> Transfer tasks</span><span><strong id="entry-count">–</strong> Entries</span></div>
-        <div class="leaderboard-jumps"><a href="#ranking">Task success ↓</a><a href="#timing">Time per successful trial ↓</a><a href="#submit">Submit results ↓</a></div>
-      </div>
-      <aside class="hero-panel" aria-label="Protocol and updates">
-        <a class="protocol-card" href="https://github.com/TsinghuaC3I/HandsOn/blob/main/leaderboard/README.md" target="_blank" rel="noopener noreferrer">
-          <span class="protocol-label">Protocol</span>
-          <strong>handson-eval-v1</strong>
-          <span class="protocol-copy">How submissions are run, checked by CI and reviewed before they are listed.</span>
-          <span class="protocol-link">Read the submission rules <span aria-hidden="true">→</span></span>
-        </a>
-        <div class="updates">
-          <h2 class="updates-title">Updates</h2>
-          <ol class="updates-list">
-            <li><time datetime="2026-12-21">2026/12/21</time><p><a href="https://github.com/TsinghuaC3I/HandsOn/releases/tag/v1.1"><strong>HandsOn v1.1</strong></a> updates seven tasks. Existing scores and ranks are unchanged. Check the evaluator commit when comparing runs.</p></li>
-            <li><time datetime="2026-12-15">2026/12/15</time><p>Added <a href="gemini-4-neon.html"><strong>Gemini 4 Neon</strong></a> (9.2 / 5.0 / 8.2%) to the zero-shot track. The HandsOn team recorded 54 successes in 660 trials.</p></li>
-            <li><time datetime="2026-12-13">2026/12/13</time><p>Added <a href="qwen4-max.html"><strong>Qwen4-Max</strong></a> (2.0 / 0.0 / 1.5%) to the zero-shot track. The HandsOn team recorded 10 successes in 660 trials.</p></li>
-            <li><time datetime="2026-12-12">2026/12/12</time><p>Added <strong>GPT-6.3 Astra</strong> (18.8 / 10.0 / 16.7%), evaluated by the HandsOn team, to the zero-shot track.</p></li>
-            <li><time datetime="2026-12-08">2026/12/08</time><p>Added <strong>FluxVLA-WAM v1.0</strong> (39.3 / 0.4 / 29.9%), contributed by FluxVLA at LimX Dynamics, to the multi-task track.</p></li>
-            <li><time datetime="2026-12-08">2026/12/08</time><p>Added <strong>TouchWAM-preview</strong> (43.0 / 1.1 / 32.9%), contributed by PHANES AI, to the multi-task track.</p></li>
-            <li><time datetime="2026-12-06">2026/12/06</time><p>Added <strong>GigaWorld-Policy-0.6</strong> (30.8 / 0.5 / 23.4%), contributed by GigaAI Team, to the multi-task track.</p></li>
-            <li><time datetime="2026-11-28">2026/11/28</time><p>Added <strong>GPT-6.2 Astra</strong> (9.2 / 3.1 / 7.7%), evaluated by the HandsOn team, to the zero-shot track.</p></li>
-            <li><time datetime="2026-11-17">2026/11/17</time><p>Opened community submissions under the frozen <code>handson-eval-v1</code> protocol.</p></li>
-            <li><time datetime="2026-11-12">2026/11/12</time><p>Launched the unified leaderboard with the paper's eight multi-task checkpoints, two prompted controllers and the DP single-task reference.</p></li>
-          </ol>
-          <p class="updates-note">Scores are Core-50 / Transfer-16 / Overall.</p>
-        </div>
-      </aside>
+    <div class="leaderboard-heading">
+      <h1>HandsOn Leaderboard</h1>
+      <nav class="leaderboard-jumps" aria-label="On this page">
+        <a href="#ranking">Full table</a>
+        <a href="#timing">Timing</a>
+        <a href="#updates">Updates</a>
+        <a href="#submit">Submit results</a>
+      </nav>
     </div>
+
+    <section id="chart" class="success-chart" aria-labelledby="chart-title">
+      <div class="chart-heading">
+        <div>
+          <h2 id="chart-title">Success rate</h2>
+          <p id="chart-summary" role="status">Loading results…</p>
+        </div>
+        <div class="chart-tabs" role="group" aria-label="Chart task suite">
+          <button type="button" data-suite="overall" aria-pressed="true">Overall</button>
+          <button type="button" data-suite="core" aria-pressed="false">Core-50</button>
+          <button type="button" data-suite="transfer" aria-pressed="false">Transfer-16</button>
+        </div>
+      </div>
+      <div class="chart-plot">
+        <div id="chart-grid" aria-hidden="true"></div>
+        <ol id="chart-bars" aria-label="Success rates, highest first"></ol>
+      </div>
+    </section>
 
     <section class="podium-section" aria-labelledby="podium-title">
       <h2 id="podium-title" class="sr-only">Top three by overall success</h2>
@@ -63,7 +57,7 @@
     </section>
 
     <section id="ranking" class="leaderboard-section" aria-labelledby="ranking-title">
-      <div class="ranking-heading"><div><p class="eyebrow">Results</p><h2 id="ranking-title">Task success</h2></div><p id="snapshot-status" class="snapshot-status" role="status">Loading results…</p></div>
+      <div class="ranking-heading"><h2 id="ranking-title">Full results</h2><p id="snapshot-status" class="snapshot-status" role="status">Loading results…</p></div>
       <div class="table-controls">
         <div class="control-group" role="group" aria-label="Filter by track"><span class="control-label">Track</span><button type="button" data-track="all" aria-pressed="true">All</button><button type="button" data-track="multi_task" aria-pressed="false">Multi-task</button><button type="button" data-track="zero_shot" aria-pressed="false">Zero-shot</button><button type="button" data-track="single_task" aria-pressed="false">Single-task</button></div>
         <div class="control-group rank-by" role="group" aria-label="Rank by"><span class="control-label">Rank by</span><button type="button" data-sort="overall_percent" aria-pressed="true">Overall <span class="sort-icon" aria-hidden="true">↓</span></button><button type="button" data-sort="core_percent" aria-pressed="false">Core-50 <span class="sort-icon" aria-hidden="true"></span></button><button type="button" data-sort="transfer_percent" aria-pressed="false">Transfer-16 <span class="sort-icon" aria-hidden="true"></span></button></div>
@@ -166,11 +160,30 @@
     </section>
 
     <section class="leaderboard-detail" aria-labelledby="reading-title">
-      <div><p class="eyebrow">Reading the table</p><h2 id="reading-title">One benchmark, declared protocols</h2></div>
+      <div><p class="eyebrow">Reading the table</p><h2 id="reading-title">Comparing models</h2></div>
       <div class="detail-copy">
         <p>Multi-task checkpoints use 100 planned Core trials and 50 planned Transfer trials per task; zero-shot controllers use ten trials per task. Inputs, control and interaction budgets differ, so the ranks summarize outcomes under each entry's stated protocol. The overall values of the paper's trained checkpoints are derived from manuscript suite rates rounded to one decimal. DP was not evaluated on Transfer-16 and has no overall rank.</p>
         <p><strong>Evaluated by</strong> names who produced each score: the HandsOn team, or the submitting team, whose run used the released evaluator and was checked by CI and reviewed by the maintainers. All entries are ranked together. A starred entry carries a maintainer note. Each model shows its own logo (or its organization's when it has none) and, under its name, the organization behind it: the submitting organization, or the first-listed affiliation of the model's own release.</p>
         <p><a href="https://github.com/TsinghuaC3I/HandsOn/blob/main/docs/leaderboard.md" target="_blank" rel="noopener noreferrer">Protocol and sources ↗</a><span aria-hidden="true"> · </span><a href="https://github.com/TsinghuaC3I/HandsOn/blob/main/docs/results/leaderboard.json" target="_blank" rel="noopener noreferrer">Download leaderboard data ↗</a></p>
+      </div>
+    </section>
+
+    <section class="leaderboard-detail" id="updates" aria-labelledby="updates-title">
+      <div><p class="eyebrow">Leaderboard</p><h2 id="updates-title">Updates</h2></div>
+      <div class="updates">
+        <ol class="updates-list">
+          <li><time datetime="2026-12-21">2026/12/21</time><p><a href="https://github.com/TsinghuaC3I/HandsOn/releases/tag/v1.1"><strong>HandsOn v1.1</strong></a> updates seven tasks. Existing scores and ranks are unchanged. Check the evaluator commit when comparing runs.</p></li>
+          <li><time datetime="2026-12-15">2026/12/15</time><p>Added <a href="gemini-4-neon.html"><strong>Gemini 4 Neon</strong></a> (9.2 / 5.0 / 8.2%) to the zero-shot track. The HandsOn team recorded 54 successes in 660 trials.</p></li>
+          <li><time datetime="2026-12-13">2026/12/13</time><p>Added <a href="qwen4-max.html"><strong>Qwen4-Max</strong></a> (2.0 / 0.0 / 1.5%) to the zero-shot track. The HandsOn team recorded 10 successes in 660 trials.</p></li>
+          <li><time datetime="2026-12-12">2026/12/12</time><p>Added <strong>GPT-6.3 Astra</strong> (18.8 / 10.0 / 16.7%), evaluated by the HandsOn team, to the zero-shot track.</p></li>
+          <li><time datetime="2026-12-08">2026/12/08</time><p>Added <strong>FluxVLA-WAM v1.0</strong> (39.3 / 0.4 / 29.9%), contributed by FluxVLA at LimX Dynamics, to the multi-task track.</p></li>
+          <li><time datetime="2026-12-08">2026/12/08</time><p>Added <strong>TouchWAM-preview</strong> (43.0 / 1.1 / 32.9%), contributed by PHANES AI, to the multi-task track.</p></li>
+          <li><time datetime="2026-12-06">2026/12/06</time><p>Added <strong>GigaWorld-Policy-0.6</strong> (30.8 / 0.5 / 23.4%), contributed by GigaAI Team, to the multi-task track.</p></li>
+          <li><time datetime="2026-11-28">2026/11/28</time><p>Added <strong>GPT-6.2 Astra</strong> (9.2 / 3.1 / 7.7%), evaluated by the HandsOn team, to the zero-shot track.</p></li>
+          <li><time datetime="2026-11-17">2026/11/17</time><p>Opened community submissions under the frozen <code>handson-eval-v1</code> protocol.</p></li>
+          <li><time datetime="2026-11-12">2026/11/12</time><p>Launched the unified leaderboard with the paper's eight multi-task checkpoints, two prompted controllers and the DP single-task reference.</p></li>
+        </ol>
+        <p class="updates-note">Scores are Core-50 / Transfer-16 / Overall.</p>
       </div>
     </section>
 
