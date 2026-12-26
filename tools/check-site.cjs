@@ -87,7 +87,9 @@ const path = require('node:path');
   await checkChart(suite);
  }
  const timing=page.locator('#timing tbody tr');
- assert(await timing.count()===6,'Successful trial timing rows');
+ const zeroShot=board.models.filter(m=>m.track==='zero_shot');
+ const timed=zeroShot.filter(m=>m.evaluation==='handson_team'&&m.core_successes+m.transfer_successes>0);
+ assert(await timing.count()===timed.length,'Successful trial timing rows');
  for(const row of await timing.all()){
   const href=await row.locator('th a').getAttribute('href');
   const model=board.models.find(m=>m.track==='zero_shot'&&(href===m.source||href.endsWith('/'+m.source)));
@@ -114,7 +116,7 @@ const path = require('node:path');
  assert(await page.locator('#leaderboard-rows tr.detail-row').count()===1,'Row details open');
  assert((await page.locator('#leaderboard-rows tr.detail-row').textContent()).includes('Protocol'),'Row details content');
  await page.locator('[data-track="zero_shot"]').click();
- assert(await page.locator('#leaderboard-rows tr.model-row').count()===6,'Zero-shot filter');
+ assert(await page.locator('#leaderboard-rows tr.model-row').count()===zeroShot.length,'Zero-shot filter');
  const neon=page.locator('#leaderboard-rows tr.model-row').filter({hasText:'Gemini 4 Neon'});
  const neonScore=board.models.find(m=>m.model==='Gemini 4 Neon (move_eef)');
  assert(neonScore.core_trials===500 && neonScore.transfer_trials===160,'Gemini full trial count');
@@ -122,6 +124,27 @@ const path = require('node:path');
  const qwen=page.locator('#leaderboard-rows tr.model-row').filter({hasText:'Qwen4-Max'});
  assert((await qwen.locator('.score-value').allTextContents()).join(' ')==='2.0% 0.0% 1.5%','Qwen4-Max suite scores');
  assert((await timing.filter({hasText:'Qwen4-Max'}).locator('td').allTextContents()).join('|')==='10 / 660|14.55 s|12.72 s|35.81 min|30.96 min','Qwen4-Max successful trials');
+ for(const [name,slug,core,transfer,values,durations] of [
+  ['Claude Opus 5.6','claude-opus-5-6',9,1,'1.8% 0.6% 1.5%','10 / 660|12.62 s|12.52 s|38.13 min|34.33 min'],
+  ['Claude Sonnet 5.6','claude-sonnet-5-6',4,3,'0.8% 1.9% 1.1%','7 / 660|7.53 s|7.83 s|23.39 min|16.60 min']
+ ]){
+  const model=zeroShot.find(m=>m.model===name+' (move_eef)');
+  assert(model&&model.organization==='Anthropic'&&model.evaluator_version==='v1.0'&&model.ranked,name+' metadata');
+  assert(model.core_successes===core&&model.transfer_successes===transfer&&model.core_trials===500&&model.transfer_trials===160,name+' sample');
+  assert(model.overall_percent===(core+transfer)*100/660,name+' unrounded rate');
+  const row=page.locator('#leaderboard-rows tr.model-row').filter({hasText:name});
+  assert((await row.locator('.score-value').allTextContents()).join(' ')===values,name+' scores');
+  assert((await timing.filter({hasText:name}).locator('td').allTextContents()).join('|')===durations,name+' success time');
+  assert((await row.locator('.model-link').getAttribute('href'))===model.source&&model.source.endsWith('/'+slug+'.html'),name+' report link');
+  const report=await context.newPage();
+  await report.goto(new URL(slug+'.html',base).href,{waitUntil:'load'});
+  assert((await report.locator('main h1').textContent())===name,name+' report title');
+  const csv=await report.locator('main a[download]').getAttribute('href');
+  assert(csv==='assets/'+slug+'-tasks.csv',name+' task link');
+  const response=await context.request.get(new URL(csv,base).href);
+  assert(response.ok()&&(await response.text()).trim().split(/\r?\n/).length===67,name+' all 66 task scores');
+  await report.close();
+ }
  assert((await page.locator('#leaderboard-rows tr.model-row').first().innerText()).includes('GPT-6.3 Astra'),'Zero-shot overall sort');
  await page.locator('#chart-bars button').nth(1).focus();
  await page.keyboard.press('Enter');

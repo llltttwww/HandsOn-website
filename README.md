@@ -38,8 +38,8 @@ Each row shows a logo, the model's organization and its
 type (VLA, WAM, VLM agent, ...); selecting a row shows its protocol, trial
 counts and links. Its source is `dist/assets/leaderboard.json`, generated in the
 benchmark repository. The *HandsOn version* column uses each entry's
-`evaluator_version` field. The historical scores use `v1.0`. Preserve the
-field when updating the two site-only entries as well.
+`evaluator_version` field. The historical scores use `v1.0`. Record the
+version used for the trial, even if the results appear after a new release.
 The *Evaluated by* column names who produced each
 score (the HandsOn team or the submitting team); all entries are ranked
 together. The page's "Submit results" section links the benchmark
@@ -52,17 +52,21 @@ square PNG tiles in `dist/assets/orgs/`, mapped in `dist/leaderboard.js`
 entry's `organization`). An organization without a tile shows its initials.
 The Qwen mark comes from [Qwen](https://qwenlm.github.io/favicon.png).
 
-The [Gemini 4 Neon report](dist/gemini-4-neon.html) and its
-[task results](dist/assets/gemini-4-neon-tasks.csv) are hosted on this site.
-Keep the Gemini 4 Neon entry when refreshing the benchmark export until it
-includes this result. The logo comes from [Gemini](https://gemini.google.com/).
+Keep the following HandsOn team entries when refreshing the benchmark export
+until it includes their results. Each report links to all 66 task scores.
 
-The website also carries the HandsOn team’s [Qwen4-Max report](dist/qwen4-max.html)
-and [per-task scores](dist/assets/qwen4-max-tasks.csv). Preserve the Qwen4-Max entry
-when refreshing the benchmark export until it includes that result.
+| Zero-shot report | Task results |
+| --- | --- |
+| [Gemini 4 Neon](dist/gemini-4-neon.html) | [CSV](dist/assets/gemini-4-neon-tasks.csv) |
+| [Qwen4-Max](dist/qwen4-max.html) | [CSV](dist/assets/qwen4-max-tasks.csv) |
+| [Claude Opus 5.6](dist/claude-opus-5-6.html) | [CSV](dist/assets/claude-opus-5-6-tasks.csv) |
+| [Claude Sonnet 5.6](dist/claude-sonnet-5-6.html) | [CSV](dist/assets/claude-sonnet-5-6-tasks.csv) |
+
+The Gemini logo comes from [Gemini](https://gemini.google.com/).
 
 `leaderboard.html#timing` explains simulation seconds and elapsed minutes for
-successful zero-shot trials. The section uses the six HandsOn team runs through 2026-12-15. Each success has equal weight. Use the same trial
+successful zero-shot trials. The section covers the eight HandsOn team runs
+published through 2026-12-26. Each success has equal weight. Use the same trial
 selection as the score for each model, including Fable's 100-response cutoff.
 Compute simulation time as control steps divided by 30 and wall-clock time
 as `wall_seconds` divided by 60. Take means and medians before rounding.

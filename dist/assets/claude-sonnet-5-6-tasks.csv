@@ -1,0 +1,67 @@
+task_id,task,suite,family,trials,successes,success_pct,call_budget_stops
+01,Align Blocks in Midair,Core-50,CR,10,0,0.0,8
+02,Connect Charger and Cable,Core-50,CR,10,0,0.0,10
+03,Cover Box,Core-50,CR,10,0,0.0,1
+04,Cover Pitcher,Core-50,CR,10,0,0.0,10
+05,Fill Cup,Core-50,F,10,0,0.0,10
+06,Fit Device Cover,Core-50,CR,10,0,0.0,10
+07,Flip Sponge,Core-50,F,10,0,0.0,9
+08,Hammer Nail,Core-50,F,10,0,0.0,10
+09,Insert Peg,Core-50,CR,10,0,0.0,10
+10,Lift Carton,Core-50,CR,10,1,10.0,2
+11,Line Up Blocks,Core-50,F,10,0,0.0,1
+12,Load and Start Microwave,Core-50,F,10,0,0.0,10
+13,Load Cans,Core-50,P,10,0,0.0,7
+14,Move and Click Mouse,Core-50,F,10,0,0.0,1
+15,Open Drawers,Core-50,P,10,0,0.0,4
+16,Open Laptop,Core-50,P,10,0,0.0,2
+17,Open Latched Door,Core-50,F,10,0,0.0,5
+18,Open Micropipette Box,Core-50,P,10,2,20.0,0
+19,Orient Cup Upright,Core-50,P,10,1,10.0,0
+20,Pass and Orient Pen,Core-50,CR,10,0,0.0,7
+21,Pass Block,Core-50,P,10,0,0.0,1
+22,Pass Screwdriver,Core-50,P,10,0,0.0,4
+23,Photograph Logo,Core-50,F,10,0,0.0,2
+24,Place Ball in Bowl,Core-50,P,10,0,0.0,0
+25,Place Cup on Plate,Core-50,P,10,0,0.0,1
+26,Place Fruit in Bucket,Core-50,P,10,0,0.0,0
+27,Place Largest Fitting Ball,Core-50,P,10,0,0.0,2
+28,Place Tableware,Core-50,P,10,0,0.0,8
+29,Place Wine Glass,Core-50,P,10,0,0.0,3
+30,Pour Seasonings,Core-50,F,10,0,0.0,2
+31,Prepare Coffee,Core-50,F,10,0,0.0,10
+32,Press Soap Pump,Core-50,F,10,0,0.0,10
+33,Reposition Marker Grasp,Core-50,CR,10,0,0.0,8
+34,Roll Ball Through Gate,Core-50,P,10,0,0.0,1
+35,Rotate Propeller,Core-50,CR,10,0,0.0,2
+36,Scoop Marbles,Core-50,F,10,0,0.0,8
+37,Scrub Bottle,Core-50,CR,10,0,0.0,7
+38,Set Dual Knobs,Core-50,F,10,0,0.0,10
+39,Set Timer,Core-50,F,10,0,0.0,7
+40,Slide Knife Blade,Core-50,CR,10,0,0.0,10
+41,Sort Nested Cups,Core-50,CR,10,0,0.0,10
+42,Sort Objects,Core-50,P,10,0,0.0,10
+43,Squeeze Scissors,Core-50,F,10,0,0.0,6
+44,Stack Blocks,Core-50,P,10,0,0.0,9
+45,Stir Pot,Core-50,F,10,0,0.0,10
+46,Store Charger,Core-50,P,10,0,0.0,3
+47,Trigger Drill on Block,Core-50,F,10,0,0.0,10
+48,Unfold Fan,Core-50,CR,10,0,0.0,4
+49,Unfold Ruler,Core-50,CR,10,0,0.0,9
+50,Water Plant,Core-50,F,10,0,0.0,0
+EVAL-Comb01,Cover Pitcher and Box,Transfer-16,Comb,10,0,0.0,10
+EVAL-Comb02,Open Laptop and Click Mouse,Transfer-16,Comb,10,0,0.0,5
+EVAL-Comb03,Pass Block and Close Box,Transfer-16,Comb,10,0,0.0,5
+EVAL-Comb04,Place Fruit and Photograph Logo,Transfer-16,Comb,10,0,0.0,5
+EVAL-Comb05,Scrub Bottle Then Fill Cup,Transfer-16,Comb,10,0,0.0,10
+EVAL-Comb06,Season and Stir,Transfer-16,Comb,10,0,0.0,10
+EVAL-Flex01,Compress Sponge into Mug,Transfer-16,Flex,10,0,0.0,8
+EVAL-Flex02,Fold Towel Twice,Transfer-16,Flex,10,0,0.0,10
+EVAL-Flex03,Pack Pillow,Transfer-16,Flex,10,0,0.0,10
+EVAL-Gen01,Cover Lunchbox,Transfer-16,Gen,10,0,0.0,0
+EVAL-Gen02,Open Trash Bin,Transfer-16,Gen,10,1,10.0,0
+EVAL-Gen03,Orient Bottle Upright,Transfer-16,Gen,10,1,10.0,0
+EVAL-Gen04,Pass Glue Stick,Transfer-16,Gen,10,0,0.0,0
+EVAL-Gen05,Set Mixer Knobs,Transfer-16,Gen,10,1,10.0,9
+EVAL-Gen06,Spray Shoe,Transfer-16,Gen,10,0,0.0,1
+EVAL-Gen07,Stack Boxes,Transfer-16,Gen,10,0,0.0,7

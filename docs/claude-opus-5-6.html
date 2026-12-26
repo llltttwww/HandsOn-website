@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claude Opus 5.6 results | HandsOn</title>
+  <meta name="description" content="Zero-shot evaluation of Claude Opus 5.6 with move_eef on 660 HandsOn trials. Success rates, control protocol and downloadable task results.">
+  <link rel="canonical" href="https://llltttwww.github.io/HandsOn-website/claude-opus-5-6.html">
+  <link rel="icon" href="assets/handson-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="zero-shot-report.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="index.html" class="brand" aria-label="HandsOn home"><img src="assets/handson-mark.svg" alt="" width="28" height="28"><span><span class="brand-hands">Hands</span>On</span></a>
+      <nav aria-label="Main navigation"><a href="index.html#overview">Overview</a><a href="index.html#tasks">Tasks</a><a href="index.html#results">Results</a><a href="leaderboard.html" aria-current="page">Leaderboard</a></nav>
+      <a class="nav-code" href="https://github.com/TsinghuaC3I/HandsOn" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="report wrap">
+    <p class="meta"><a href="leaderboard.html#ranking">← Leaderboard</a> &nbsp; / &nbsp; Zero-shot &nbsp; / &nbsp; HandsOn v1.0 &nbsp; / &nbsp; 26 December 2026</p>
+    <h1><img src="assets/orgs/claude.png" width="42" height="42" alt="">Claude Opus 5.6</h1>
+    <p>Claude Opus 5.6 succeeded in <strong>10 of 660 trials (1.52%)</strong>. The HandsOn team ran ten trials per task. The model succeeded at least once on 8 of the 66 tasks, most often on Lift Carton (3 of 10).</p>
+    <table aria-label="Success and call budget by suite">
+      <thead><tr><th scope="col">Suite</th><th scope="col">Successes / trials</th><th scope="col">Success rate</th><th scope="col">Stopped at 100 calls</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Core-50</th><td>9 / 500</td><td>1.80%</td><td>284</td></tr>
+        <tr><th scope="row">Transfer-16</th><td>1 / 160</td><td>0.63%</td><td>91</td></tr>
+      </tbody>
+      <tfoot>
+        <tr><th scope="row">All 66</th><td>10 / 660</td><td>1.52%</td><td>375</td></tr>
+      </tfoot>
+    </table>
+    <p><a href="assets/claude-opus-5-6-tasks.csv" download>Download all 66 task results (CSV) ↓</a></p>
+    <h2>Time per successful trial</h2>
+    <p>Across 10 successes, simulation time averaged 12.62 seconds (median 12.52 seconds). Elapsed time averaged 38.13 minutes (median 34.33 minutes). <a href="leaderboard.html#timing">Compare successful trials across models →</a></p>
+    <h2>Tasks with at least one success</h2>
+    <h3>Core-50</h3>
+    <ul>
+      <li><span>Lift Carton</span><span class="meter" aria-hidden="true"><i style="width:30%"></i></span><strong>3 / 10</strong></li>
+      <li><span>Move and Click Mouse</span><span class="meter" aria-hidden="true"><i style="width:10%"></i></span><strong>1 / 10</strong></li>
+      <li><span>Open Micropipette Box</span><span class="meter" aria-hidden="true"><i style="width:10%"></i></span><strong>1 / 10</strong></li>
+      <li><span>Orient Cup Upright</span><span class="meter" aria-hidden="true"><i style="width:10%"></i></span><strong>1 / 10</strong></li>
+      <li><span>Pass Screwdriver</span><span class="meter" aria-hidden="true"><i style="width:10%"></i></span><strong>1 / 10</strong></li>
+      <li><span>Rotate Propeller</span><span class="meter" aria-hidden="true"><i style="width:10%"></i></span><strong>1 / 10</strong></li>
+      <li><span>Unfold Ruler</span><span class="meter" aria-hidden="true"><i style="width:10%"></i></span><strong>1 / 10</strong></li>
+    </ul>
+    <h3>Transfer-16</h3>
+    <ul>
+      <li><span>Orient Bottle Upright</span><span class="meter" aria-hidden="true"><i style="width:10%"></i></span><strong>1 / 10</strong></li>
+    </ul>
+    <h2>Evaluation protocol</h2>
+    <p>The team used HandsOn v1.0 throughout, including the original rules for the seven tasks that changed in <a href="https://github.com/TsinghuaC3I/HandsOn/releases/tag/v1.1">v1.1</a>. The model receives three RGB views, measured robot state, instructions and execution feedback. It sees the two most recent image turns and uses <code>move_eef</code> to request palm poses and finger joint targets. The original controller executes actions at 30 Hz. The simulation pauses during each model call.</p>
+    <p>The team used <code>claude-opus-5-6</code> with adaptive thinking at medium effort and up to 32,768 output tokens per call. The 375 trials that exhausted the 100-call budget count as unsuccessful.</p>
+    <p>The evaluator followed the fixed candidate order after initial reset rejections in 33 Core-50 trials. The team repeated 64 interrupted trials that had no valid outcome, retaining the first verified outcome for every trial. The team checked all 1,980 videos.</p>
+    <p>Open Latched Door uses the same instruction waiver as the other HandsOn team controllers. Lift Carton requires bilateral support, lift and a three-second hold. The evaluator records force without applying the 12 N threshold.</p>
+    <h2>Observations during the run</h2>
+    <p>The controller rejected 13,876 of 51,905 decisions because inverse kinematics did not converge. After some actions, the wrist cameras returned 248 fully black images across 55 trials. All of those trials remain in the score.</p>
+    <nav class="related" aria-label="Related results"><a href="leaderboard.html#ranking">← Full leaderboard</a><a href="claude-sonnet-5-6.html">Claude Sonnet 5.6 results →</a></nav>
+  </main>
+  <footer><div class="wrap footer-inner"><a href="index.html" class="brand"><img src="assets/handson-mark.svg" alt="" width="26" height="26"><span><span class="brand-hands">Hands</span>On</span></a><p>© 2026 The HandsOn Authors</p><a href="https://github.com/TsinghuaC3I/HandsOn/blob/main/NOTICE" target="_blank" rel="noopener noreferrer">Acknowledgements & asset credits ↗</a></div></footer>
+</body>
+</html>

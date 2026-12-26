@@ -1,6 +1,6 @@
 {
   "schema": "handson_unified_leaderboard_v1",
-  "updated_utc": "2026-12-15T07:46:35.785097+00:00",
+  "updated_utc": "2026-12-26T04:38:18+00:00",
   "metric": "Native task success; Core-50 and Transfer-16 are task-macro rates. Overall is the 66-task macro mean, weighted by 50 and 16 tasks.",
   "caveat": "Models differ in observations, action interface, interaction budgets and trial counts. Trained-model overall rates are derived from manuscript suite rates rounded to one decimal place.",
   "fable_snapshot_complete_original_audit": false,
@@ -369,6 +369,29 @@
       ]
     },
     {
+      "model": "Claude Opus 5.6 (move_eef)",
+      "evaluator_version": "v1.0",
+      "core_percent": 1.8,
+      "transfer_percent": 0.625,
+      "overall_percent": 1.5151515151515151,
+      "core_successes": 9,
+      "transfer_successes": 1,
+      "core_trials": 500,
+      "transfer_trials": 160,
+      "overall_derived_from_rounded_suite_rates": false,
+      "protocol": "Zero-shot control with three RGB views, measured robot state and two turns of image history. Ten trials per task, up to 100 calls per trial and 32,768 output tokens per call. Adaptive thinking with medium effort.",
+      "source": "https://llltttwww.github.io/HandsOn-website/claude-opus-5-6.html",
+      "track": "zero_shot",
+      "evaluation": "handson_team",
+      "contributor": "HandsOn team",
+      "ranked": true,
+      "organization": "Anthropic",
+      "model_type": [
+        "VLM",
+        "Agent"
+      ]
+    },
+    {
       "model": "Qwen4-Max (move_eef)",
       "evaluator_version": "v1.0",
       "core_percent": 2.0,
@@ -386,6 +409,29 @@
       "contributor": "HandsOn team",
       "ranked": true,
       "organization": "Alibaba",
+      "model_type": [
+        "VLM",
+        "Agent"
+      ]
+    },
+    {
+      "model": "Claude Sonnet 5.6 (move_eef)",
+      "evaluator_version": "v1.0",
+      "core_percent": 0.8,
+      "transfer_percent": 1.875,
+      "overall_percent": 1.0606060606060606,
+      "core_successes": 4,
+      "transfer_successes": 3,
+      "core_trials": 500,
+      "transfer_trials": 160,
+      "overall_derived_from_rounded_suite_rates": false,
+      "protocol": "Zero-shot control with three RGB views, measured robot state and two turns of image history. Ten trials per task, up to 100 calls per trial and 32,768 output tokens per call. Adaptive thinking with medium effort.",
+      "source": "https://llltttwww.github.io/HandsOn-website/claude-sonnet-5-6.html",
+      "track": "zero_shot",
+      "evaluation": "handson_team",
+      "contributor": "HandsOn team",
+      "ranked": true,
+      "organization": "Anthropic",
       "model_type": [
         "VLM",
         "Agent"

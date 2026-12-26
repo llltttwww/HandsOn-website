@@ -69,7 +69,7 @@
           <tbody id="leaderboard-rows"><tr><td colspan="10" class="loading-row">Loading results…</td></tr></tbody>
         </table>
       </div>
-      <p class="table-note"><strong>HandsOn version</strong> identifies the evaluator. Scores from before the <a href="https://github.com/TsinghuaC3I/HandsOn/releases/tag/v1.1">v1.1 update</a> are labeled <strong>v1.0</strong>. Overall = (50 × Core-50 + 16 × Transfer-16) / 66. Task-macro success; higher is better. Type: VLA = vision-language-action model; WAM = world action model; VLM agent = prompted vision-language model acting through a controller. Select a row for its protocol, trial counts and links.</p>
+      <p class="table-note"><strong>HandsOn version</strong> identifies the evaluator used for each run. The <strong>v1.0</strong> label covers runs using the task rules in place before the <a href="https://github.com/TsinghuaC3I/HandsOn/releases/tag/v1.1">v1.1 update</a>, including results published later. Overall = (50 × Core-50 + 16 × Transfer-16) / 66. Higher task-macro success is better. VLA means vision-language-action model, WAM means world action model, and VLM agent means a prompted vision-language model acting through a controller. Select a row for its protocol, trial counts and links.</p>
     </section>
 
     <section class="trial-time" id="timing" aria-labelledby="timing-title">
@@ -133,10 +133,22 @@
               <td data-label="Wall-clock mean">40.28 min</td><td data-label="Wall-clock median">25.99 min</td>
             </tr>
             <tr>
+              <th scope="row"><a href="https://llltttwww.github.io/HandsOn-website/claude-opus-5-6.html" class="model-link"><span class="org-logo"><img src="assets/orgs/claude.png" width="30" height="30" alt=""></span>Claude Opus 5.6</a></th>
+              <td>10 / 660</td>
+              <td data-label="Simulation mean">12.62 s</td><td data-label="Simulation median">12.52 s</td>
+              <td data-label="Wall-clock mean">38.13 min</td><td data-label="Wall-clock median">34.33 min</td>
+            </tr>
+            <tr>
               <th scope="row"><a href="https://llltttwww.github.io/HandsOn-website/qwen4-max.html" class="model-link"><span class="org-logo"><img src="assets/orgs/qwen.png" width="30" height="30" alt=""></span>Qwen4-Max</a></th>
               <td>10 / 660</td>
               <td data-label="Simulation mean">14.55 s</td><td data-label="Simulation median">12.72 s</td>
               <td data-label="Wall-clock mean">35.81 min</td><td data-label="Wall-clock median">30.96 min</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://llltttwww.github.io/HandsOn-website/claude-sonnet-5-6.html" class="model-link"><span class="org-logo"><img src="assets/orgs/claude.png" width="30" height="30" alt=""></span>Claude Sonnet 5.6</a></th>
+              <td>7 / 660</td>
+              <td data-label="Simulation mean">7.53 s</td><td data-label="Simulation median">7.83 s</td>
+              <td data-label="Wall-clock mean">23.39 min</td><td data-label="Wall-clock median">16.60 min</td>
             </tr>
           </tbody>
         </table>
@@ -172,6 +184,7 @@
       <div><p class="eyebrow">Leaderboard</p><h2 id="updates-title">Updates</h2></div>
       <div class="updates">
         <ol class="updates-list">
+          <li><time datetime="2026-12-26">2026/12/26</time><p>Added two zero-shot evaluations on HandsOn v1.0. <a href="claude-opus-5-6.html"><strong>Claude Opus 5.6</strong></a> succeeded in 10 of 660 trials (1.52%) and <a href="claude-sonnet-5-6.html"><strong>Claude Sonnet 5.6</strong></a> in 7 of 660 (1.06%).</p></li>
           <li><time datetime="2026-12-24">2026/12/24</time><p>Published <a href="#agent-rules"><strong>agent rules</strong></a> for Multi-task and Zero-shot submissions, with examples of shared prompts, planning and object priors.</p></li>
           <li><time datetime="2026-12-21">2026/12/21</time><p><a href="https://github.com/TsinghuaC3I/HandsOn/releases/tag/v1.1"><strong>HandsOn v1.1</strong></a> updates seven tasks. Existing scores and ranks are unchanged. Check the evaluator commit when comparing runs.</p></li>
           <li><time datetime="2026-12-15">2026/12/15</time><p>Added <a href="gemini-4-neon.html"><strong>Gemini 4 Neon</strong></a> (9.2 / 5.0 / 8.2%) to the zero-shot track. The HandsOn team recorded 54 successes in 660 trials.</p></li>
