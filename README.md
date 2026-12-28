@@ -50,6 +50,7 @@ is merged there, copy the benchmark's `docs/results/leaderboard.json` into
 square PNG tiles in `dist/assets/orgs/`, mapped in `dist/leaderboard.js`
 (`MODEL_LOGOS` for a model family's own mark, otherwise `ORG_LOGOS` by the
 entry's `organization`). An organization without a tile shows its initials.
+The Horizon Robotics mark comes from its [GitHub organization](https://github.com/HorizonRobotics).
 The Qwen mark comes from [Qwen](https://qwenlm.github.io/favicon.png).
 
 Keep the following HandsOn team entries when refreshing the benchmark export

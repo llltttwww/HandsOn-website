@@ -15,6 +15,7 @@ const LINKS = [['report', 'Report'], ['code', 'Code'], ['checkpoint', 'Weights']
 // Logos in assets/orgs/: a model family's own mark when it has one, otherwise its organization's.
 const MODEL_LOGOS = [[/^OpenWAM\b/i, 'openwam'], [/^HY-Embodied\b/i, 'hunyuan']];
 const ORG_LOGOS = {
+  'Horizon Robotics': 'horizon-robotics',
   'Google DeepMind': 'gemini',
   'Alibaba': 'qwen',
   'LimX Dynamics': 'limx-dynamics',
@@ -26,6 +27,7 @@ const ORG_LOGOS = {
 };
 // Match the logo tiles, so a model keeps its color when the order changes.
 const CHART_COLORS = {
+  'horizon-robotics': '#0755e5',
   'phanes-ai': '#6253cf', 'limx-dynamics': '#d84730', gigaai: '#25384e',
   openwam: '#2364c7', tsinghua: '#a14395', 'physical-intelligence': '#363649',
   openai: '#202124', dexmal: '#078377', robbyant: '#5158da', hunyuan: '#0077c9',

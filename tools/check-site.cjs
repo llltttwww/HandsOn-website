@@ -62,6 +62,11 @@ const path = require('node:path');
  await page.locator('#leaderboard-rows tr.model-row').first().waitFor();
  const board=await (await context.request.get(new URL('assets/leaderboard.json',base).href)).json();
  const leaderboardRows=board.models.length;
+ const topModel=key=>board.models.filter(m=>m[key]!=null&&(key!=='overall_percent'||m.ranked!==false))
+  .sort((a,b)=>b[key]-a[key])[0].model;
+ const wax=board.models.find(m=>m.submission_id==='20261224_horizon-robotics_wax');
+ assert(wax?.ranked&&wax.model==='WAX'&&wax.organization==='Horizon Robotics'&&wax.evaluator_version==='v1.0','WAX metadata');
+ assert(wax.core_percent===49.86&&wax.transfer_percent===1.37&&wax.overall_percent===38.11,'WAX scores');
  const checkChart=async suite=>{
   const key=suite+'_percent';
   const expected=board.models.filter(m=>m[key]!=null&&(suite!=='overall'||m.ranked!==false))
@@ -109,7 +114,7 @@ const path = require('node:path');
  assert(await page.locator('#leaderboard-rows .org-logo img').count()===leaderboardRows,'Leaderboard logos');
  assert(await page.locator('#leaderboard-rows .model-org').count()===leaderboardRows,'Leaderboard organizations');
  assert((await page.locator('#leaderboard-rows tr.model-row').first().locator('.type-cell').innerText()).includes('WAM'),'Model type tag');
- assert((await page.locator('#leaderboard-rows tr.model-row').first().innerText()).includes('TouchWAM-preview'),'Overall sort');
+ assert((await page.locator('#leaderboard-rows tr.model-row').first().innerText()).includes(topModel('overall_percent')),'Overall sort');
  assert(await page.locator('#podium .podium-card').count()===3,'Top three cards');
  assert((await page.locator('#snapshot-status').innerText()).includes(`${leaderboardRows} entries`),'Entry count status');
  await page.locator('#leaderboard-rows tr.model-row').first().click();
@@ -154,7 +159,7 @@ const path = require('node:path');
  await page.getByRole('button',{name:'Sort by Transfer-16 success'}).click();
  assert((await page.locator('#leaderboard-rows tr.model-row').first().innerText()).includes('GPT-6.3 Astra'),'Transfer sort');
  await page.getByRole('button',{name:'Sort by Core-50 success'}).click();
- assert((await page.locator('#leaderboard-rows tr.model-row').first().innerText()).includes('TouchWAM-preview'),'Core sort');
+ assert((await page.locator('#leaderboard-rows tr.model-row').first().innerText()).includes(topModel('core_percent')),'Core sort');
  await page.screenshot({path:path.join(out,'leaderboard-desktop.png'),fullPage:true});
  await page.setViewportSize({width:390,height:844});await page.goto(new URL('leaderboard.html#timing',base).href,{waitUntil:'networkidle'});
  await page.waitForFunction(()=>{const r=document.querySelector('#timing-title').getBoundingClientRect();return r.top>=document.querySelector('.site-header').getBoundingClientRect().bottom&&r.bottom<innerHeight;});
