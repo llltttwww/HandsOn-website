@@ -27,6 +27,10 @@
 .chart-model .org-logo{position:absolute;top:calc(100% + 11px);box-shadow:none;width:26px;height:26px;border-radius:4px}
 .chart-name{position:absolute;right:50%;top:calc(100% + 50px);transform-origin:right center;transform:translateY(-50%) rotate(-55deg);font-size:15px;line-height:1.12;font-weight:550;text-align:right;width:max-content;max-width:112px;overflow-wrap:anywhere;text-wrap:balance}
 @media(min-width:901px){
+  /* Keep four-character scores inside the narrower bars as entries are added. */
+  .chart-bar{width:83%;container-type:inline-size}
+  .chart-value{font-size:clamp(11px,39cqi,15px)}
+
   .chart-model .org-logo:has(img[src$="/phanes-ai.png"]){width:min(100%,50px)}
   .chart-model img[src$="/phanes-ai.png"]{object-fit:cover}
 }
