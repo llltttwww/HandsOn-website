@@ -13,9 +13,10 @@ const TRACKS = {multi_task: 'Multi-task', single_task: 'Single-task', zero_shot:
 const PLACES = ['1st', '2nd', '3rd'];
 const LINKS = [['report', 'Report'], ['code', 'Code'], ['checkpoint', 'Weights'], ['artifacts', 'Raw runs']];
 // Logos in assets/orgs/: a model family's own mark when it has one, otherwise its organization's.
-// The two text tiles identify the models by their initials.
-const MODEL_LOGOS = [[/^Gamma-Brain\b/i, 'gamma-brain'], [/^CF-WAM\b/i, 'cf-wam'], [/^OpenWAM\b/i, 'openwam'], [/^HY-Embodied\b/i, 'hunyuan']];
+const MODEL_LOGOS = [[/^OpenWAM\b/i, 'openwam'], [/^HY-Embodied\b/i, 'hunyuan']];
 const ORG_LOGOS = {
+  'Gamma Robotics & TeleAI': 'gamma-robotics',
+  'Yinwang Intelligent Technology Co., Ltd.': 'yinwang',
   'Horizon Robotics': 'horizon-robotics',
   'Google DeepMind': 'gemini',
   'Alibaba': 'qwen',
@@ -26,9 +27,9 @@ const ORG_LOGOS = {
   'Physical Intelligence': 'physical-intelligence', 'Robbyant': 'robbyant', 'Tencent': 'tencent',
   'Tsinghua University': 'tsinghua',
 };
-// Match the logo tiles, so a model keeps its color when the order changes.
+// Key colors by logo so a model keeps its color when the order changes.
 const CHART_COLORS = {
-  'gamma-brain': '#6452bb', 'cf-wam': '#007e76',
+  'gamma-robotics': '#6452bb', yinwang: '#007e76',
   'horizon-robotics': '#0755e5',
   'phanes-ai': '#6253cf', 'limx-dynamics': '#d84730', gigaai: '#25384e',
   openwam: '#2364c7', tsinghua: '#a14395', 'physical-intelligence': '#363649',

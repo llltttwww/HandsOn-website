@@ -113,6 +113,15 @@ const path = require('node:path');
  assert(displayed.every(([index,version])=>version&&version===board.models[index].evaluator_version),'HandsOn version per score');
  assert(await page.locator('#leaderboard-rows .org-logo img').count()===leaderboardRows,'Leaderboard logos');
  assert(await page.locator('#leaderboard-rows .model-org').count()===leaderboardRows,'Leaderboard organizations');
+ for(const [org,logo] of [
+  ['Gamma Robotics & TeleAI','gamma-robotics'],
+  ['Yinwang Intelligent Technology Co., Ltd.','yinwang'],
+  ['Horizon Robotics','horizon-robotics'],
+ ]){
+  const icons=page.locator(`#leaderboard-rows .org-logo[title="${org}"] img`);
+  const sources=await icons.evaluateAll(images=>images.map(img=>img.getAttribute('src')));
+  assert(sources.length>0&&sources.every(src=>src===`assets/orgs/${logo}.png`),'Organization logo for '+org);
+ }
  assert((await page.locator('#leaderboard-rows tr.model-row').first().locator('.type-cell').innerText()).includes('WAM'),'Model type tag');
  assert((await page.locator('#leaderboard-rows tr.model-row').first().innerText()).includes(topModel('overall_percent')),'Overall sort');
  assert(await page.locator('#podium .podium-card').count()===3,'Top three cards');

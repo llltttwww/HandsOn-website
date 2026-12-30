@@ -50,6 +50,9 @@ is merged there, copy the benchmark's `docs/results/leaderboard.json` into
 square PNG tiles in `dist/assets/orgs/`, mapped in `dist/leaderboard.js`
 (`MODEL_LOGOS` for a model family's own mark, otherwise `ORG_LOGOS` by the
 entry's `organization`). An organization without a tile shows its initials.
+The joint Gamma Robotics & TeleAI entry uses the [Gamma Robotics organization avatar](https://github.com/Gamma-Robot)
+and credits both contributors. The Yinwang mark is the [official website icon](https://www.yinwang.com/favicon.ico)
+from [Yinwang](https://www.yinwang.com/cn/).
 The Horizon Robotics mark comes from its [GitHub organization](https://github.com/HorizonRobotics).
 The Qwen mark comes from [Qwen](https://qwenlm.github.io/favicon.png).
 
